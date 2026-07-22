@@ -192,13 +192,19 @@ hourly.members(EnsembleParam.temperature2m);      // all of them
 hourly.memberCount(EnsembleParam.temperature2m);  // 39
 ```
 
-## Example
+## Examples
 
-See [`example/example.dart`](example/example.dart), runnable with:
+Eight runnable examples live in [`example/`](example/) — air quality, marine,
+historical, ensembles, geocoding, error handling and sharing an HTTP client.
+Each needs no key and no setup:
 
 ```bash
 dart run example/example.dart London
+dart run example/ensemble_example.dart Berlin
+dart run example/historical_example.dart Berlin 2023
 ```
+
+See [`example/README.md`](example/README.md) for the full list.
 
 ## API documentation
 

@@ -24,6 +24,9 @@ additive — nothing from 1.0.0 changes.
 - `OpenMeteoClient`, the shared base holding the HTTP client, `close()` and the
   error mapping. `OpenMeteoApi` now extends it; its public API is unchanged.
 - Per-endpoint exceptions, all still deriving from `OpenMeteoException`.
+- Eight runnable examples in `example/`, covering air quality, marine,
+  historical, ensembles, geocoding and elevation, error handling and sharing an
+  HTTP client across endpoints.
 
 ### Notes
 
