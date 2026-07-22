@@ -28,3 +28,7 @@ doc/api/
 
 # macOS
 .DS_Store
+
+# IDE
+.idea/
+*.iml
