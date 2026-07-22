@@ -1,0 +1,83 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'air_quality_hourly_units.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+AirQualityHourlyUnits _$AirQualityHourlyUnitsFromJson(
+  Map<String, dynamic> json,
+) => AirQualityHourlyUnits(
+  time: json['time'] as String?,
+  pm10: json['pm10'] as String?,
+  pm25: json['pm2_5'] as String?,
+  carbonMonoxide: json['carbon_monoxide'] as String?,
+  nitrogenDioxide: json['nitrogen_dioxide'] as String?,
+  sulphurDioxide: json['sulphur_dioxide'] as String?,
+  ozone: json['ozone'] as String?,
+  carbonDioxide: json['carbon_dioxide'] as String?,
+  ammonia: json['ammonia'] as String?,
+  aerosolOpticalDepth: json['aerosol_optical_depth'] as String?,
+  methane: json['methane'] as String?,
+  dust: json['dust'] as String?,
+  uvIndex: json['uv_index'] as String?,
+  uvIndexClearSky: json['uv_index_clear_sky'] as String?,
+  alderPollen: json['alder_pollen'] as String?,
+  birchPollen: json['birch_pollen'] as String?,
+  grassPollen: json['grass_pollen'] as String?,
+  mugwortPollen: json['mugwort_pollen'] as String?,
+  olivePollen: json['olive_pollen'] as String?,
+  ragweedPollen: json['ragweed_pollen'] as String?,
+  europeanAqi: json['european_aqi'] as String?,
+  europeanAqiPm25: json['european_aqi_pm2_5'] as String?,
+  europeanAqiPm10: json['european_aqi_pm10'] as String?,
+  europeanAqiNitrogenDioxide: json['european_aqi_nitrogen_dioxide'] as String?,
+  europeanAqiOzone: json['european_aqi_ozone'] as String?,
+  europeanAqiSulphurDioxide: json['european_aqi_sulphur_dioxide'] as String?,
+  usAqi: json['us_aqi'] as String?,
+  usAqiPm25: json['us_aqi_pm2_5'] as String?,
+  usAqiPm10: json['us_aqi_pm10'] as String?,
+  usAqiNitrogenDioxide: json['us_aqi_nitrogen_dioxide'] as String?,
+  usAqiOzone: json['us_aqi_ozone'] as String?,
+  usAqiSulphurDioxide: json['us_aqi_sulphur_dioxide'] as String?,
+  usAqiCarbonMonoxide: json['us_aqi_carbon_monoxide'] as String?,
+);
+
+Map<String, dynamic> _$AirQualityHourlyUnitsToJson(
+  AirQualityHourlyUnits instance,
+) => <String, dynamic>{
+  'time': ?instance.time,
+  'pm10': ?instance.pm10,
+  'pm2_5': ?instance.pm25,
+  'carbon_monoxide': ?instance.carbonMonoxide,
+  'nitrogen_dioxide': ?instance.nitrogenDioxide,
+  'sulphur_dioxide': ?instance.sulphurDioxide,
+  'ozone': ?instance.ozone,
+  'carbon_dioxide': ?instance.carbonDioxide,
+  'ammonia': ?instance.ammonia,
+  'aerosol_optical_depth': ?instance.aerosolOpticalDepth,
+  'methane': ?instance.methane,
+  'dust': ?instance.dust,
+  'uv_index': ?instance.uvIndex,
+  'uv_index_clear_sky': ?instance.uvIndexClearSky,
+  'alder_pollen': ?instance.alderPollen,
+  'birch_pollen': ?instance.birchPollen,
+  'grass_pollen': ?instance.grassPollen,
+  'mugwort_pollen': ?instance.mugwortPollen,
+  'olive_pollen': ?instance.olivePollen,
+  'ragweed_pollen': ?instance.ragweedPollen,
+  'european_aqi': ?instance.europeanAqi,
+  'european_aqi_pm2_5': ?instance.europeanAqiPm25,
+  'european_aqi_pm10': ?instance.europeanAqiPm10,
+  'european_aqi_nitrogen_dioxide': ?instance.europeanAqiNitrogenDioxide,
+  'european_aqi_ozone': ?instance.europeanAqiOzone,
+  'european_aqi_sulphur_dioxide': ?instance.europeanAqiSulphurDioxide,
+  'us_aqi': ?instance.usAqi,
+  'us_aqi_pm2_5': ?instance.usAqiPm25,
+  'us_aqi_pm10': ?instance.usAqiPm10,
+  'us_aqi_nitrogen_dioxide': ?instance.usAqiNitrogenDioxide,
+  'us_aqi_ozone': ?instance.usAqiOzone,
+  'us_aqi_sulphur_dioxide': ?instance.usAqiSulphurDioxide,
+  'us_aqi_carbon_monoxide': ?instance.usAqiCarbonMonoxide,
+};

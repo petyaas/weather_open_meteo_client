@@ -1,8 +1,10 @@
+import 'api_param.dart';
+
 /// Weather variables available at hourly resolution.
 ///
 /// Pass these to `OpenMeteoApi.getWeatherByCoordinate(hourly: ...)`. The
 /// matching values come back on `Weather.hourly` under the same name.
-enum HourlyParam {
+enum HourlyParam implements ApiParam {
   temperature2m('temperature_2m'),
   relativeHumidity2m('relative_humidity_2m'),
   dewPoint2m('dew_point_2m'),
@@ -54,5 +56,6 @@ enum HourlyParam {
   const HourlyParam(this.value);
 
   /// The variable name as the Open-Meteo API expects it.
+  @override
   final String value;
 }

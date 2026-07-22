@@ -1,8 +1,10 @@
+import 'api_param.dart';
+
 /// Weather variable aggregations available at daily resolution.
 ///
 /// Pass these to `OpenMeteoApi.getWeatherByCoordinate(daily: ...)`. The
 /// matching values come back on `Weather.daily` under the same name.
-enum DailyParam {
+enum DailyParam implements ApiParam {
   temperature2mMax('temperature_2m_max'),
   temperature2mMin('temperature_2m_min'),
   temperature2mMean('temperature_2m_mean'),
@@ -33,5 +35,6 @@ enum DailyParam {
   const DailyParam(this.value);
 
   /// The variable name as the Open-Meteo API expects it.
+  @override
   final String value;
 }

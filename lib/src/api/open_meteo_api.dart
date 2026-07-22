@@ -1,10 +1,9 @@
-import 'dart:convert';
-
 import 'package:http/http.dart' as http;
 
 import '../consts/api_consts.dart';
 import '../model/models.dart';
 import 'exceptions.dart';
+import 'open_meteo_client.dart';
 
 /// Client for the free [Open-Meteo](https://open-meteo.com) API.
 ///
@@ -18,14 +17,9 @@ import 'exceptions.dart';
 /// print(weather.current?.temperature2m);
 /// api.close();
 /// ```
-class OpenMeteoApi {
+class OpenMeteoApi extends OpenMeteoClient {
   /// Creates a client, optionally backed by a caller-owned [httpClient].
-  OpenMeteoApi({http.Client? httpClient})
-    : _httpClient = httpClient ?? http.Client(),
-      _ownsClient = httpClient == null;
-
-  final http.Client _httpClient;
-  final bool _ownsClient;
+  OpenMeteoApi({super.httpClient});
 
   /// Current conditions requested by [getWeatherByCityName].
   static const List<CurrentParam> _defaultCurrent = [
@@ -112,15 +106,16 @@ class OpenMeteoApi {
       'timezone': timezone,
       if (pastDays != null) 'past_days': pastDays.toString(),
       if (forecastDays != null) 'forecast_days': forecastDays.toString(),
-      if (startDate != null) 'start_date': _formatDate(startDate),
-      if (endDate != null) 'end_date': _formatDate(endDate),
+      if (startDate != null)
+        'start_date': OpenMeteoClient.formatDate(startDate),
+      if (endDate != null) 'end_date': OpenMeteoClient.formatDate(endDate),
       if (models.isNotEmpty) 'models': models.join(','),
       if (cellSelection != null) 'cell_selection': cellSelection.value,
     });
 
-    final json = await _getJson(
+    final json = await getJson(
       request,
-      onError: (body) => WeatherRequestFailure(_reason(body), uri: request),
+      onError: (body) => WeatherRequestFailure(body, uri: request),
     );
 
     try {
@@ -201,9 +196,9 @@ class OpenMeteoApi {
           'format': 'json',
         });
 
-    final json = await _getJson(
+    final json = await getJson(
       request,
-      onError: (body) => LocationRequestFailure(_reason(body), uri: request),
+      onError: (body) => LocationRequestFailure(body, uri: request),
     );
 
     final results = json['results'];
@@ -218,60 +213,4 @@ class OpenMeteoApi {
       throw LocationRequestFailure('$error', uri: request);
     }
   }
-
-  /// Closes the underlying [http.Client].
-  ///
-  /// A client passed to the constructor is left open — whoever created it owns
-  /// its lifetime.
-  void close() {
-    if (_ownsClient) _httpClient.close();
-  }
-
-  /// Performs the request and decodes a JSON object, mapping transport and
-  /// status failures onto [onError].
-  Future<Map<String, dynamic>> _getJson(
-    Uri uri, {
-    required Exception Function(String body) onError,
-  }) async {
-    final http.Response response;
-    try {
-      response = await _httpClient.get(uri);
-    } on Object catch (error) {
-      throw onError('$error');
-    }
-
-    if (response.statusCode != 200) throw onError(response.body);
-
-    final Object? decoded;
-    try {
-      decoded = jsonDecode(response.body);
-    } on FormatException catch (error) {
-      throw onError(error.message);
-    }
-
-    if (decoded is! Map<String, dynamic>) {
-      throw onError('Expected a JSON object, got ${decoded.runtimeType}');
-    }
-    return decoded;
-  }
-
-  /// Pulls Open-Meteo's `reason` out of an error body, falling back to the
-  /// raw body when it is not the documented error shape.
-  static String _reason(String body) {
-    try {
-      final decoded = jsonDecode(body);
-      if (decoded is Map && decoded['reason'] is String) {
-        return decoded['reason'] as String;
-      }
-    } on FormatException {
-      // Not JSON; fall through to the raw body.
-    }
-    return body;
-  }
-
-  /// Formats a date as the ISO8601 calendar date the API expects.
-  static String _formatDate(DateTime date) =>
-      '${date.year.toString().padLeft(4, '0')}-'
-      '${date.month.toString().padLeft(2, '0')}-'
-      '${date.day.toString().padLeft(2, '0')}';
 }

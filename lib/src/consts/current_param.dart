@@ -1,8 +1,10 @@
+import 'api_param.dart';
+
 /// Weather variables available for the current conditions block.
 ///
 /// Pass these to `OpenMeteoApi.getWeatherByCoordinate(current: ...)`. The
 /// matching values come back on `Weather.current`.
-enum CurrentParam {
+enum CurrentParam implements ApiParam {
   temperature2m('temperature_2m'),
   relativeHumidity2m('relative_humidity_2m'),
   apparentTemperature('apparent_temperature'),
@@ -22,5 +24,6 @@ enum CurrentParam {
   const CurrentParam(this.value);
 
   /// The variable name as the Open-Meteo API expects it.
+  @override
   final String value;
 }

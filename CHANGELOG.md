@@ -1,3 +1,44 @@
+## 1.1.0
+
+Covers every free Open-Meteo API, not just forecast and geocoding. Purely
+additive — nothing from 1.0.0 changes.
+
+### Added
+
+- `HistoricalApi` — ERA5 and friends, reanalysis back to 1940.
+- `AirQualityApi` — pollutants, pollen and the European and US indices.
+- `MarineApi` — waves, swell, sea surface temperature, ocean currents.
+- `FloodApi` — GloFAS river discharge.
+- `ClimateApi` — downscaled CMIP6 projections.
+- `SatelliteRadiationApi` — solar irradiance, with panel `tilt` and `azimuth`.
+- `EnsembleApi` and `SeasonalApi` — per-member forecasts.
+- `ElevationApi` — terrain height, one coordinate or up to 100 at once.
+- A variable enum per endpoint, each verified against the live API:
+  `AirQualityParam`, `MarineHourlyParam`, `MarineDailyParam`, `FloodParam`,
+  `ClimateParam`, `SatelliteHourlyParam`, `SatelliteDailyParam`,
+  `EnsembleParam`, `SeasonalParam`, `HistoricalHourlyParam`,
+  `HistoricalDailyParam` — plus `EnsembleModel`, `ClimateModel`,
+  `SatelliteModel`, `AirQualityDomain` and `LengthUnit`.
+- `ApiParam`, implemented by every parameter enum, so request building is
+  typed rather than stringly.
+- `OpenMeteoClient`, the shared base holding the HTTP client, `close()` and the
+  error mapping. `OpenMeteoApi` now extends it; its public API is unchanged.
+- Per-endpoint exceptions, all still deriving from `OpenMeteoException`.
+
+### Notes
+
+- Ensemble and seasonal responses cannot be typed as fields: the API returns
+  one series per member (`temperature_2m_member01`…), and the count depends on
+  the models requested. `EnsembleSeries` exposes them through `call`, `member`,
+  `members` and `memberCount` instead.
+- The seasonal API documents a `six_hourly` block, but the server silently
+  ignores the parameter and never returns one, so it is not modelled.
+- 13 seasonal variable names in Open-Meteo's own documentation are rejected by
+  the API. The corrected spellings are used here: `sealevel_pressure_*` →
+  `pressure_msl_*`, `reference_evapotranspiration_sum` →
+  `et0_fao_evapotranspiration_sum`, `soil_*_0_7cm_mean` →
+  `soil_*_0_to_7cm_mean`. `vapour_pressure_deficit_min` does not exist.
+
 ## 1.0.0
 
 First stable release. This is a rewrite with a breaking API — see the migration

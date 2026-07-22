@@ -1,6 +1,9 @@
 name: weather_open_meteo_client
-description: A Dart client for the free Open-Meteo weather API — current conditions, hourly and daily forecasts, and geocoding. No API key required.
-version: 1.0.0
+description: >-
+  A Dart client for every free Open-Meteo API — forecast, historical, air
+  quality, marine, flood, climate, ensemble, seasonal, satellite and
+  geocoding. No API key required.
+version: 1.1.0
 homepage: https://github.com/petyaas/weather_open_meteo_client
 repository: https://github.com/petyaas/weather_open_meteo_client
 issue_tracker: https://github.com/petyaas/weather_open_meteo_client/issues

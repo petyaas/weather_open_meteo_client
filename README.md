@@ -1,15 +1,32 @@
 # weather_open_meteo_client
 
-A Dart client for the free [Open-Meteo](https://open-meteo.com/) API: current
-conditions, hourly and daily forecasts, and geocoding. **No API key required.**
+A Dart client for **every** free [Open-Meteo](https://open-meteo.com/) API.
+**No API key required.**
 
 Pure Dart — works in Flutter apps, server-side Dart and CLI tools alike.
+
+| API | Client | Returns |
+| --- | --- | --- |
+| [Forecast](https://open-meteo.com/en/docs) | `OpenMeteoApi` | Current, hourly and daily weather |
+| [Geocoding](https://open-meteo.com/en/docs/geocoding-api) | `OpenMeteoApi` | Places matching a name |
+| [Historical](https://open-meteo.com/en/docs/historical-weather-api) | `HistoricalApi` | Reanalysis back to 1940 |
+| [Air Quality](https://open-meteo.com/en/docs/air-quality-api) | `AirQualityApi` | Pollutants, pollen, AQI |
+| [Marine](https://open-meteo.com/en/docs/marine-weather-api) | `MarineApi` | Waves, swell, currents |
+| [Flood](https://open-meteo.com/en/docs/flood-api) | `FloodApi` | River discharge |
+| [Climate](https://open-meteo.com/en/docs/climate-api) | `ClimateApi` | CMIP6 projections |
+| [Ensemble](https://open-meteo.com/en/docs/ensemble-api) | `EnsembleApi` | Per-member forecasts |
+| [Seasonal](https://open-meteo.com/en/docs/seasonal-forecast-api) | `SeasonalApi` | Months ahead, as an ensemble |
+| [Satellite Radiation](https://open-meteo.com/en/docs/satellite-radiation-api) | `SatelliteRadiationApi` | Solar irradiance |
+| [Elevation](https://open-meteo.com/en/docs/elevation-api) | `ElevationApi` | Terrain height |
+
+Every client takes the same shape: pass the variables you want as enum values,
+read them back as typed fields of the same name.
 
 ## Install
 
 ```yaml
 dependencies:
-  weather_open_meteo_client: ^1.0.0
+  weather_open_meteo_client: ^1.1.0
 ```
 
 ## Usage
@@ -120,6 +137,61 @@ close.
 final api = OpenMeteoApi(httpClient: myClient);  // shared, not closed by close()
 ```
 
+## The other APIs
+
+Each endpoint has its own client and its own variable enums, but they all work
+the way the forecast API does.
+
+```dart
+final air = await AirQualityApi().getAirQuality(
+  latitude: 52.52,
+  longitude: 13.41,
+  current: [AirQualityParam.europeanAqi, AirQualityParam.pm25],
+);
+print('${air.current?.europeanAqi} ${air.currentUnits?.pm25}');
+
+final sea = await MarineApi().getMarine(
+  latitude: 54.54,
+  longitude: 8.0,
+  hourly: [MarineHourlyParam.waveHeight, MarineHourlyParam.swellWavePeriod],
+);
+
+final past = await HistoricalApi().getHistorical(
+  latitude: 52.52,
+  longitude: 13.41,
+  startDate: DateTime(2020, 1, 1),
+  endDate: DateTime(2020, 12, 31),
+  daily: [HistoricalDailyParam.temperature2mMax],
+);
+
+final metres = await ElevationApi().getElevation(
+  latitude: 27.98,
+  longitude: 86.92,
+);
+```
+
+### Ensembles
+
+Ensemble and seasonal forecasts return one series per member — 40-ish for a
+single ICON run, up to 51 for seasonal — and how many depends on the models
+requested. They are the one place typed fields cannot work, so their blocks are
+keyed by variable instead:
+
+```dart
+final runs = await EnsembleApi().getEnsemble(
+  latitude: 52.52,
+  longitude: 13.41,
+  models: [EnsembleModel.iconSeamlessEps],
+  hourly: [EnsembleParam.temperature2m],
+);
+
+final hourly = runs.hourly!;
+hourly(EnsembleParam.temperature2m);              // control run
+hourly.member(EnsembleParam.temperature2m, 1);    // first member
+hourly.members(EnsembleParam.temperature2m);      // all of them
+hourly.memberCount(EnsembleParam.temperature2m);  // 39
+```
+
 ## Example
 
 See [`example/example.dart`](example/example.dart), runnable with:
@@ -130,8 +202,9 @@ dart run example/example.dart London
 
 ## API documentation
 
-- [Forecast API](https://open-meteo.com/en/docs) — variables and parameters
-- [Geocoding API](https://open-meteo.com/en/docs/geocoding-api)
+Every client links to the endpoint it wraps in its own documentation. Start
+from [the Open-Meteo docs](https://open-meteo.com/en/docs) for the meaning of
+individual variables.
 
 ## License
 
