@@ -7,42 +7,45 @@ part of 'weather.dart';
 // **************************************************************************
 
 Weather _$WeatherFromJson(Map<String, dynamic> json) => Weather(
-      latitude: (json['latitude'] as num?)?.toDouble(),
-      longitude: (json['longitude'] as num?)?.toDouble(),
-      hourly: json['hourly'] == null
-          ? null
-          : HourlyWeather.fromJson(json['hourly'] as Map<String, dynamic>),
-      current_weather: json['current_weather'] == null
-          ? null
-          : CurrentWeather.fromJson(
-              json['current_weather'] as Map<String, dynamic>),
-      daily: json['daily'] == null
-          ? null
-          : DailyWeather.fromJson(json['daily'] as Map<String, dynamic>),
-      daily_units: json['daily_units'] == null
-          ? null
-          : DailyUnits.fromJson(json['daily_units'] as Map<String, dynamic>),
-      elevation: (json['elevation'] as num?)?.toDouble(),
-      generationtime_ms: (json['generationtime_ms'] as num?)?.toDouble(),
-      hourly_units: json['hourly_units'] == null
-          ? null
-          : HourlyUnits.fromJson(json['hourly_units'] as Map<String, dynamic>),
-      timezone: json['timezone'] as String?,
-      timezone_abbreviation: json['timezone_abbreviation'] as String?,
-      utc_offset_seconds: json['utc_offset_seconds'] as int?,
-    );
+  latitude: (json['latitude'] as num).toDouble(),
+  longitude: (json['longitude'] as num).toDouble(),
+  generationTimeMs: (json['generationtime_ms'] as num?)?.toDouble(),
+  utcOffsetSeconds: (json['utc_offset_seconds'] as num?)?.toInt(),
+  timezone: json['timezone'] as String?,
+  timezoneAbbreviation: json['timezone_abbreviation'] as String?,
+  elevation: (json['elevation'] as num?)?.toDouble(),
+  current: json['current'] == null
+      ? null
+      : CurrentWeather.fromJson(json['current'] as Map<String, dynamic>),
+  currentUnits: json['current_units'] == null
+      ? null
+      : CurrentUnits.fromJson(json['current_units'] as Map<String, dynamic>),
+  hourly: json['hourly'] == null
+      ? null
+      : HourlyWeather.fromJson(json['hourly'] as Map<String, dynamic>),
+  hourlyUnits: json['hourly_units'] == null
+      ? null
+      : HourlyUnits.fromJson(json['hourly_units'] as Map<String, dynamic>),
+  daily: json['daily'] == null
+      ? null
+      : DailyWeather.fromJson(json['daily'] as Map<String, dynamic>),
+  dailyUnits: json['daily_units'] == null
+      ? null
+      : DailyUnits.fromJson(json['daily_units'] as Map<String, dynamic>),
+);
 
 Map<String, dynamic> _$WeatherToJson(Weather instance) => <String, dynamic>{
-      'latitude': instance.latitude,
-      'longitude': instance.longitude,
-      'generationtime_ms': instance.generationtime_ms,
-      'utc_offset_seconds': instance.utc_offset_seconds,
-      'timezone': instance.timezone,
-      'timezone_abbreviation': instance.timezone_abbreviation,
-      'elevation': instance.elevation,
-      'current_weather': instance.current_weather,
-      'hourly_units': instance.hourly_units,
-      'hourly': instance.hourly,
-      'daily_units': instance.daily_units,
-      'daily': instance.daily,
-    };
+  'latitude': instance.latitude,
+  'longitude': instance.longitude,
+  'generationtime_ms': ?instance.generationTimeMs,
+  'utc_offset_seconds': ?instance.utcOffsetSeconds,
+  'timezone': ?instance.timezone,
+  'timezone_abbreviation': ?instance.timezoneAbbreviation,
+  'elevation': ?instance.elevation,
+  'current': ?instance.current?.toJson(),
+  'current_units': ?instance.currentUnits?.toJson(),
+  'hourly': ?instance.hourly?.toJson(),
+  'hourly_units': ?instance.hourlyUnits?.toJson(),
+  'daily': ?instance.daily?.toJson(),
+  'daily_units': ?instance.dailyUnits?.toJson(),
+};

@@ -1,0 +1,12 @@
+targets:
+  $default:
+    builders:
+      json_serializable:
+        options:
+          # Nested models must be serialised through their own toJson, otherwise
+          # Weather.toJson() leaks model instances into the map it returns and
+          # Weather.fromJson(weather.toJson()) fails.
+          explicit_to_json: true
+          # Keys the API omits stay out of the map instead of being written as
+          # explicit nulls.
+          include_if_null: false

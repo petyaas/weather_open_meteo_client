@@ -1,59 +1,20 @@
 name: weather_open_meteo_client
-description: weather_package
-version: 0.0.3
+description: A Dart client for the free Open-Meteo weather API — current conditions, hourly and daily forecasts, and geocoding. No API key required.
+version: 1.0.0
 homepage: https://github.com/petyaas/weather_open_meteo_client
+repository: https://github.com/petyaas/weather_open_meteo_client
+issue_tracker: https://github.com/petyaas/weather_open_meteo_client/issues
 
 environment:
-  sdk: '>=2.18.1 <3.0.0'
-  flutter: ">=1.17.0"
+  sdk: ^3.8.0
 
 dependencies:
-  flutter:
-    sdk: flutter
-  http: ^0.13.5
-  build_runner: ^2.3.2
-  json_annotation: ^4.7.0
-
+  http: ^1.2.2
+  json_annotation: ^4.12.0
 
 dev_dependencies:
-  flutter_lints: ^2.0.0
-  json_serializable: any
-  test: ^1.16.4
-  mocktail: ^0.3.0
-
-# For information on the generic Dart part of this file, see the
-# following page: https://dart.dev/tools/pub/pubspec
-
-# The following section is specific to Flutter packages.
-flutter:
-
-  # To add assets to your package, add an assets section, like this:
-  # assets:
-  #   - images/a_dot_burr.jpeg
-  #   - images/a_dot_ham.jpeg
-  #
-  # For details regarding assets in packages, see
-  # https://flutter.dev/assets-and-images/#from-packages
-  #
-  # An image asset can refer to one or more resolution-specific "variants", see
-  # https://flutter.dev/assets-and-images/#resolution-aware
-
-  # To add custom fonts to your package, add a fonts section here,
-  # in this "flutter" section. Each entry in this list should have a
-  # "family" key with the font family name, and a "fonts" key with a
-  # list giving the asset and other descriptors for the font. For
-  # example:
-  # fonts:
-  #   - family: Schyler
-  #     fonts:
-  #       - asset: fonts/Schyler-Regular.ttf
-  #       - asset: fonts/Schyler-Italic.ttf
-  #         style: italic
-  #   - family: Trajan Pro
-  #     fonts:
-  #       - asset: fonts/TrajanPro.ttf
-  #       - asset: fonts/TrajanPro_Bold.ttf
-  #         weight: 700
-  #
-  # For details regarding fonts in packages, see
-  # https://flutter.dev/custom-fonts/#from-packages
+  build_runner: ^2.4.13
+  json_serializable: ^6.8.0
+  lints: ^5.0.0
+  mocktail: ^1.0.4
+  test: ^1.25.8
