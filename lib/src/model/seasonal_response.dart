@@ -33,15 +33,15 @@ class SeasonalResponse {
       timezone: json['timezone'] as String?,
       timezoneAbbreviation: json['timezone_abbreviation'] as String?,
       elevation: (json['elevation'] as num?)?.toDouble(),
-      daily: daily is Map<String, dynamic>
-          ? EnsembleSeries.fromJson(daily)
-          : null,
-      dailyUnits: units is Map<String, dynamic>
-          ? {
-              for (final entry in units.entries)
-                entry.key: entry.value as String,
-            }
-          : null,
+      daily:
+          daily is Map<String, dynamic> ? EnsembleSeries.fromJson(daily) : null,
+      dailyUnits:
+          units is Map<String, dynamic>
+              ? {
+                for (final entry in units.entries)
+                  entry.key: entry.value as String,
+              }
+              : null,
     );
   }
 

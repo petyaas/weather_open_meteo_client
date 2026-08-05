@@ -8,8 +8,7 @@ class MockHttpClient extends Mock implements http.Client {}
 class FakeUri extends Fake implements Uri {}
 
 /// Envelope every endpoint returns, with one block filled in.
-String envelope(String blocks) =>
-    '''
+String envelope(String blocks) => '''
 {
   "latitude": 52.5,
   "longitude": 13.4,
@@ -308,13 +307,14 @@ void main() {
     test('batches coordinates in order', () async {
       stub('{"elevation": [940.0, 7533.0]}');
 
-      final elevations = await ElevationApi(httpClient: httpClient)
-          .getElevations(
-            coordinates: [
-              (latitude: 47.0, longitude: 8.0),
-              (latitude: 27.98, longitude: 86.92),
-            ],
-          );
+      final elevations = await ElevationApi(
+        httpClient: httpClient,
+      ).getElevations(
+        coordinates: [
+          (latitude: 47.0, longitude: 8.0),
+          (latitude: 27.98, longitude: 86.92),
+        ],
+      );
 
       final query = requestedUri().queryParameters;
       expect(query['latitude'], '47.0,27.98');

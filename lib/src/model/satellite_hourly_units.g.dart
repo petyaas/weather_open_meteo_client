@@ -34,22 +34,33 @@ SatelliteHourlyUnits _$SatelliteHourlyUnitsFromJson(
 Map<String, dynamic> _$SatelliteHourlyUnitsToJson(
   SatelliteHourlyUnits instance,
 ) => <String, dynamic>{
-  'time': ?instance.time,
-  'shortwave_radiation': ?instance.shortwaveRadiation,
-  'diffuse_radiation': ?instance.diffuseRadiation,
-  'direct_radiation': ?instance.directRadiation,
-  'direct_normal_irradiance': ?instance.directNormalIrradiance,
-  'global_tilted_irradiance': ?instance.globalTiltedIrradiance,
-  'shortwave_radiation_clear_sky': ?instance.shortwaveRadiationClearSky,
-  'terrestrial_radiation': ?instance.terrestrialRadiation,
-  'shortwave_radiation_instant': ?instance.shortwaveRadiationInstant,
-  'direct_radiation_instant': ?instance.directRadiationInstant,
-  'diffuse_radiation_instant': ?instance.diffuseRadiationInstant,
-  'direct_normal_irradiance_instant': ?instance.directNormalIrradianceInstant,
-  'shortwave_radiation_clear_sky_instant':
-      ?instance.shortwaveRadiationClearSkyInstant,
-  'global_tilted_irradiance_instant': ?instance.globalTiltedIrradianceInstant,
-  'terrestrial_radiation_instant': ?instance.terrestrialRadiationInstant,
-  'is_day': ?instance.isDay,
-  'sunshine_duration': ?instance.sunshineDuration,
+  if (instance.time case final value?) 'time': value,
+  if (instance.shortwaveRadiation case final value?)
+    'shortwave_radiation': value,
+  if (instance.diffuseRadiation case final value?) 'diffuse_radiation': value,
+  if (instance.directRadiation case final value?) 'direct_radiation': value,
+  if (instance.directNormalIrradiance case final value?)
+    'direct_normal_irradiance': value,
+  if (instance.globalTiltedIrradiance case final value?)
+    'global_tilted_irradiance': value,
+  if (instance.shortwaveRadiationClearSky case final value?)
+    'shortwave_radiation_clear_sky': value,
+  if (instance.terrestrialRadiation case final value?)
+    'terrestrial_radiation': value,
+  if (instance.shortwaveRadiationInstant case final value?)
+    'shortwave_radiation_instant': value,
+  if (instance.directRadiationInstant case final value?)
+    'direct_radiation_instant': value,
+  if (instance.diffuseRadiationInstant case final value?)
+    'diffuse_radiation_instant': value,
+  if (instance.directNormalIrradianceInstant case final value?)
+    'direct_normal_irradiance_instant': value,
+  if (instance.shortwaveRadiationClearSkyInstant case final value?)
+    'shortwave_radiation_clear_sky_instant': value,
+  if (instance.globalTiltedIrradianceInstant case final value?)
+    'global_tilted_irradiance_instant': value,
+  if (instance.terrestrialRadiationInstant case final value?)
+    'terrestrial_radiation_instant': value,
+  if (instance.isDay case final value?) 'is_day': value,
+  if (instance.sunshineDuration case final value?) 'sunshine_duration': value,
 };

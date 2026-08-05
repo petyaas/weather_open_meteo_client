@@ -20,12 +20,18 @@ FloodDailyUnits _$FloodDailyUnitsFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$FloodDailyUnitsToJson(FloodDailyUnits instance) =>
     <String, dynamic>{
-      'time': ?instance.time,
-      'river_discharge': ?instance.riverDischarge,
-      'river_discharge_mean': ?instance.riverDischargeMean,
-      'river_discharge_median': ?instance.riverDischargeMedian,
-      'river_discharge_max': ?instance.riverDischargeMax,
-      'river_discharge_min': ?instance.riverDischargeMin,
-      'river_discharge_p25': ?instance.riverDischargeP25,
-      'river_discharge_p75': ?instance.riverDischargeP75,
+      if (instance.time case final value?) 'time': value,
+      if (instance.riverDischarge case final value?) 'river_discharge': value,
+      if (instance.riverDischargeMean case final value?)
+        'river_discharge_mean': value,
+      if (instance.riverDischargeMedian case final value?)
+        'river_discharge_median': value,
+      if (instance.riverDischargeMax case final value?)
+        'river_discharge_max': value,
+      if (instance.riverDischargeMin case final value?)
+        'river_discharge_min': value,
+      if (instance.riverDischargeP25 case final value?)
+        'river_discharge_p25': value,
+      if (instance.riverDischargeP75 case final value?)
+        'river_discharge_p75': value,
     };

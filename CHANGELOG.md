@@ -1,3 +1,16 @@
+## 1.1.1
+
+Widens the supported SDK range. No API changes.
+
+### Changed
+
+- Minimum SDK lowered from 3.8.0 to 3.7.0. The previous constraint was also
+  wrong: `json_annotation: ^4.12.0` requires Dart 3.9, so `pub get` on 3.8
+  could not resolve. Runtime bounds are now `http: ^1.3.0` and
+  `json_annotation: ^4.9.0`, both verified at their floor.
+- Models regenerated with `json_serializable` 6.9.5, which does not emit
+  Dart 3.9 syntax into the committed `.g.dart`. Output only, no field changes.
+
 ## 1.1.0
 
 Covers every free Open-Meteo API, not just forecast and geocoding. Purely

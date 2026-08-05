@@ -51,41 +51,57 @@ HistoricalHourlyUnits _$HistoricalHourlyUnitsFromJson(
 Map<String, dynamic> _$HistoricalHourlyUnitsToJson(
   HistoricalHourlyUnits instance,
 ) => <String, dynamic>{
-  'time': ?instance.time,
-  'temperature_2m': ?instance.temperature2m,
-  'relative_humidity_2m': ?instance.relativeHumidity2m,
-  'dew_point_2m': ?instance.dewPoint2m,
-  'apparent_temperature': ?instance.apparentTemperature,
-  'pressure_msl': ?instance.pressureMsl,
-  'surface_pressure': ?instance.surfacePressure,
-  'precipitation': ?instance.precipitation,
-  'rain': ?instance.rain,
-  'snowfall': ?instance.snowfall,
-  'cloud_cover': ?instance.cloudCover,
-  'cloud_cover_low': ?instance.cloudCoverLow,
-  'cloud_cover_mid': ?instance.cloudCoverMid,
-  'cloud_cover_high': ?instance.cloudCoverHigh,
-  'shortwave_radiation': ?instance.shortwaveRadiation,
-  'direct_radiation': ?instance.directRadiation,
-  'direct_normal_irradiance': ?instance.directNormalIrradiance,
-  'diffuse_radiation': ?instance.diffuseRadiation,
-  'global_tilted_irradiance': ?instance.globalTiltedIrradiance,
-  'sunshine_duration': ?instance.sunshineDuration,
-  'wind_speed_10m': ?instance.windSpeed10m,
-  'wind_speed_100m': ?instance.windSpeed100m,
-  'wind_direction_10m': ?instance.windDirection10m,
-  'wind_direction_100m': ?instance.windDirection100m,
-  'wind_gusts_10m': ?instance.windGusts10m,
-  'et0_fao_evapotranspiration': ?instance.et0FaoEvapotranspiration,
-  'weather_code': ?instance.weatherCode,
-  'snow_depth': ?instance.snowDepth,
-  'vapour_pressure_deficit': ?instance.vapourPressureDeficit,
-  'soil_temperature_0_to_7cm': ?instance.soilTemperature0To7cm,
-  'soil_temperature_7_to_28cm': ?instance.soilTemperature7To28cm,
-  'soil_temperature_28_to_100cm': ?instance.soilTemperature28To100cm,
-  'soil_temperature_100_to_255cm': ?instance.soilTemperature100To255cm,
-  'soil_moisture_0_to_7cm': ?instance.soilMoisture0To7cm,
-  'soil_moisture_7_to_28cm': ?instance.soilMoisture7To28cm,
-  'soil_moisture_28_to_100cm': ?instance.soilMoisture28To100cm,
-  'soil_moisture_100_to_255cm': ?instance.soilMoisture100To255cm,
+  if (instance.time case final value?) 'time': value,
+  if (instance.temperature2m case final value?) 'temperature_2m': value,
+  if (instance.relativeHumidity2m case final value?)
+    'relative_humidity_2m': value,
+  if (instance.dewPoint2m case final value?) 'dew_point_2m': value,
+  if (instance.apparentTemperature case final value?)
+    'apparent_temperature': value,
+  if (instance.pressureMsl case final value?) 'pressure_msl': value,
+  if (instance.surfacePressure case final value?) 'surface_pressure': value,
+  if (instance.precipitation case final value?) 'precipitation': value,
+  if (instance.rain case final value?) 'rain': value,
+  if (instance.snowfall case final value?) 'snowfall': value,
+  if (instance.cloudCover case final value?) 'cloud_cover': value,
+  if (instance.cloudCoverLow case final value?) 'cloud_cover_low': value,
+  if (instance.cloudCoverMid case final value?) 'cloud_cover_mid': value,
+  if (instance.cloudCoverHigh case final value?) 'cloud_cover_high': value,
+  if (instance.shortwaveRadiation case final value?)
+    'shortwave_radiation': value,
+  if (instance.directRadiation case final value?) 'direct_radiation': value,
+  if (instance.directNormalIrradiance case final value?)
+    'direct_normal_irradiance': value,
+  if (instance.diffuseRadiation case final value?) 'diffuse_radiation': value,
+  if (instance.globalTiltedIrradiance case final value?)
+    'global_tilted_irradiance': value,
+  if (instance.sunshineDuration case final value?) 'sunshine_duration': value,
+  if (instance.windSpeed10m case final value?) 'wind_speed_10m': value,
+  if (instance.windSpeed100m case final value?) 'wind_speed_100m': value,
+  if (instance.windDirection10m case final value?) 'wind_direction_10m': value,
+  if (instance.windDirection100m case final value?)
+    'wind_direction_100m': value,
+  if (instance.windGusts10m case final value?) 'wind_gusts_10m': value,
+  if (instance.et0FaoEvapotranspiration case final value?)
+    'et0_fao_evapotranspiration': value,
+  if (instance.weatherCode case final value?) 'weather_code': value,
+  if (instance.snowDepth case final value?) 'snow_depth': value,
+  if (instance.vapourPressureDeficit case final value?)
+    'vapour_pressure_deficit': value,
+  if (instance.soilTemperature0To7cm case final value?)
+    'soil_temperature_0_to_7cm': value,
+  if (instance.soilTemperature7To28cm case final value?)
+    'soil_temperature_7_to_28cm': value,
+  if (instance.soilTemperature28To100cm case final value?)
+    'soil_temperature_28_to_100cm': value,
+  if (instance.soilTemperature100To255cm case final value?)
+    'soil_temperature_100_to_255cm': value,
+  if (instance.soilMoisture0To7cm case final value?)
+    'soil_moisture_0_to_7cm': value,
+  if (instance.soilMoisture7To28cm case final value?)
+    'soil_moisture_7_to_28cm': value,
+  if (instance.soilMoisture28To100cm case final value?)
+    'soil_moisture_28_to_100cm': value,
+  if (instance.soilMoisture100To255cm case final value?)
+    'soil_moisture_100_to_255cm': value,
 };

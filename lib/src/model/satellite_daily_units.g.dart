@@ -19,10 +19,11 @@ SatelliteDailyUnits _$SatelliteDailyUnitsFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$SatelliteDailyUnitsToJson(
   SatelliteDailyUnits instance,
 ) => <String, dynamic>{
-  'time': ?instance.time,
-  'sunrise': ?instance.sunrise,
-  'sunset': ?instance.sunset,
-  'daylight_duration': ?instance.daylightDuration,
-  'sunshine_duration': ?instance.sunshineDuration,
-  'shortwave_radiation_sum': ?instance.shortwaveRadiationSum,
+  if (instance.time case final value?) 'time': value,
+  if (instance.sunrise case final value?) 'sunrise': value,
+  if (instance.sunset case final value?) 'sunset': value,
+  if (instance.daylightDuration case final value?) 'daylight_duration': value,
+  if (instance.sunshineDuration case final value?) 'sunshine_duration': value,
+  if (instance.shortwaveRadiationSum case final value?)
+    'shortwave_radiation_sum': value,
 };

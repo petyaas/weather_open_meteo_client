@@ -86,8 +86,8 @@ class SatelliteRadiationApi extends OpenMeteoClient {
 
     final json = await getJson(
       request,
-      onError: (reason) =>
-          SatelliteRadiationRequestFailure(reason, uri: request),
+      onError:
+          (reason) => SatelliteRadiationRequestFailure(reason, uri: request),
     );
 
     try {

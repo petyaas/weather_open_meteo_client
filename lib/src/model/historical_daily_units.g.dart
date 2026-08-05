@@ -33,23 +33,29 @@ HistoricalDailyUnits _$HistoricalDailyUnitsFromJson(
 Map<String, dynamic> _$HistoricalDailyUnitsToJson(
   HistoricalDailyUnits instance,
 ) => <String, dynamic>{
-  'time': ?instance.time,
-  'weather_code': ?instance.weatherCode,
-  'temperature_2m_max': ?instance.temperature2mMax,
-  'temperature_2m_min': ?instance.temperature2mMin,
-  'apparent_temperature_max': ?instance.apparentTemperatureMax,
-  'apparent_temperature_min': ?instance.apparentTemperatureMin,
-  'precipitation_sum': ?instance.precipitationSum,
-  'rain_sum': ?instance.rainSum,
-  'snowfall_sum': ?instance.snowfallSum,
-  'precipitation_hours': ?instance.precipitationHours,
-  'sunrise': ?instance.sunrise,
-  'sunset': ?instance.sunset,
-  'sunshine_duration': ?instance.sunshineDuration,
-  'daylight_duration': ?instance.daylightDuration,
-  'wind_speed_10m_max': ?instance.windSpeed10mMax,
-  'wind_gusts_10m_max': ?instance.windGusts10mMax,
-  'wind_direction_10m_dominant': ?instance.windDirection10mDominant,
-  'shortwave_radiation_sum': ?instance.shortwaveRadiationSum,
-  'et0_fao_evapotranspiration': ?instance.et0FaoEvapotranspiration,
+  if (instance.time case final value?) 'time': value,
+  if (instance.weatherCode case final value?) 'weather_code': value,
+  if (instance.temperature2mMax case final value?) 'temperature_2m_max': value,
+  if (instance.temperature2mMin case final value?) 'temperature_2m_min': value,
+  if (instance.apparentTemperatureMax case final value?)
+    'apparent_temperature_max': value,
+  if (instance.apparentTemperatureMin case final value?)
+    'apparent_temperature_min': value,
+  if (instance.precipitationSum case final value?) 'precipitation_sum': value,
+  if (instance.rainSum case final value?) 'rain_sum': value,
+  if (instance.snowfallSum case final value?) 'snowfall_sum': value,
+  if (instance.precipitationHours case final value?)
+    'precipitation_hours': value,
+  if (instance.sunrise case final value?) 'sunrise': value,
+  if (instance.sunset case final value?) 'sunset': value,
+  if (instance.sunshineDuration case final value?) 'sunshine_duration': value,
+  if (instance.daylightDuration case final value?) 'daylight_duration': value,
+  if (instance.windSpeed10mMax case final value?) 'wind_speed_10m_max': value,
+  if (instance.windGusts10mMax case final value?) 'wind_gusts_10m_max': value,
+  if (instance.windDirection10mDominant case final value?)
+    'wind_direction_10m_dominant': value,
+  if (instance.shortwaveRadiationSum case final value?)
+    'shortwave_radiation_sum': value,
+  if (instance.et0FaoEvapotranspiration case final value?)
+    'et0_fao_evapotranspiration': value,
 };

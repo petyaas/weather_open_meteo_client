@@ -22,22 +22,23 @@ Future<void> main(List<String> args) async {
     );
 
     // Independent requests, so run them concurrently over the shared pool.
-    final (weather, quality, metres) = await (
-      forecast.getWeatherByCoordinate(
-        latitude: place.latitude,
-        longitude: place.longitude,
-        current: [CurrentParam.temperature2m, CurrentParam.windSpeed10m],
-      ),
-      air.getAirQuality(
-        latitude: place.latitude,
-        longitude: place.longitude,
-        current: [AirQualityParam.europeanAqi],
-      ),
-      elevation.getElevation(
-        latitude: place.latitude,
-        longitude: place.longitude,
-      ),
-    ).wait;
+    final (weather, quality, metres) =
+        await (
+          forecast.getWeatherByCoordinate(
+            latitude: place.latitude,
+            longitude: place.longitude,
+            current: [CurrentParam.temperature2m, CurrentParam.windSpeed10m],
+          ),
+          air.getAirQuality(
+            latitude: place.latitude,
+            longitude: place.longitude,
+            current: [AirQualityParam.europeanAqi],
+          ),
+          elevation.getElevation(
+            latitude: place.latitude,
+            longitude: place.longitude,
+          ),
+        ).wait;
 
     print('${place.name}, ${place.country}');
     print(

@@ -48,8 +48,8 @@ class EnsembleSeries {
   /// run returned by [call].
   List<List<double?>> members(ApiParam param) {
     final prefix = '${param.value}_member';
-    final keys = series.keys.where((key) => key.startsWith(prefix)).toList()
-      ..sort();
+    final keys =
+        series.keys.where((key) => key.startsWith(prefix)).toList()..sort();
     return [for (final key in keys) series[key]!];
   }
 
@@ -82,15 +82,17 @@ class EnsembleResponse {
       timezone: json['timezone'] as String?,
       timezoneAbbreviation: json['timezone_abbreviation'] as String?,
       elevation: (json['elevation'] as num?)?.toDouble(),
-      hourly: hourly is Map<String, dynamic>
-          ? EnsembleSeries.fromJson(hourly)
-          : null,
-      hourlyUnits: units is Map<String, dynamic>
-          ? {
-              for (final entry in units.entries)
-                entry.key: entry.value as String,
-            }
-          : null,
+      hourly:
+          hourly is Map<String, dynamic>
+              ? EnsembleSeries.fromJson(hourly)
+              : null,
+      hourlyUnits:
+          units is Map<String, dynamic>
+              ? {
+                for (final entry in units.entries)
+                  entry.key: entry.value as String,
+              }
+              : null,
     );
   }
 

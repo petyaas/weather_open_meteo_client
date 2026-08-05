@@ -94,3 +94,10 @@ the API's variable lists by a scratch script rather than typed by hand — the
 `sunrwindspeed_10m_maxise`) from manual transcription. When Open-Meteo adds
 variables, add them to both the enum and the matching model + units class, and
 keep the two in sync.
+
+`json_serializable` is deliberately pinned to `>=6.9.0 <6.10.0`. From 6.10 the
+generator emits null-aware elements (`'timezone': ?instance.timezone`) into the
+committed `.g.dart`, which is Dart 3.9 syntax — regenerating with a newer
+version raises the package's minimum SDK from 3.7 to 3.9 (and fails outright
+while `environment.sdk` still allows less, because the formatter cannot parse
+its own output). Lift the pin only together with `environment.sdk`.

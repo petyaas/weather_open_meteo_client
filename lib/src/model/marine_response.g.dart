@@ -15,45 +15,53 @@ MarineResponse _$MarineResponseFromJson(Map<String, dynamic> json) =>
       timezone: json['timezone'] as String?,
       timezoneAbbreviation: json['timezone_abbreviation'] as String?,
       elevation: (json['elevation'] as num?)?.toDouble(),
-      current: json['current'] == null
-          ? null
-          : MarineCurrent.fromJson(json['current'] as Map<String, dynamic>),
-      currentUnits: json['current_units'] == null
-          ? null
-          : MarineCurrentUnits.fromJson(
-              json['current_units'] as Map<String, dynamic>,
-            ),
-      hourly: json['hourly'] == null
-          ? null
-          : MarineHourly.fromJson(json['hourly'] as Map<String, dynamic>),
-      hourlyUnits: json['hourly_units'] == null
-          ? null
-          : MarineHourlyUnits.fromJson(
-              json['hourly_units'] as Map<String, dynamic>,
-            ),
-      daily: json['daily'] == null
-          ? null
-          : MarineDaily.fromJson(json['daily'] as Map<String, dynamic>),
-      dailyUnits: json['daily_units'] == null
-          ? null
-          : MarineDailyUnits.fromJson(
-              json['daily_units'] as Map<String, dynamic>,
-            ),
+      current:
+          json['current'] == null
+              ? null
+              : MarineCurrent.fromJson(json['current'] as Map<String, dynamic>),
+      currentUnits:
+          json['current_units'] == null
+              ? null
+              : MarineCurrentUnits.fromJson(
+                json['current_units'] as Map<String, dynamic>,
+              ),
+      hourly:
+          json['hourly'] == null
+              ? null
+              : MarineHourly.fromJson(json['hourly'] as Map<String, dynamic>),
+      hourlyUnits:
+          json['hourly_units'] == null
+              ? null
+              : MarineHourlyUnits.fromJson(
+                json['hourly_units'] as Map<String, dynamic>,
+              ),
+      daily:
+          json['daily'] == null
+              ? null
+              : MarineDaily.fromJson(json['daily'] as Map<String, dynamic>),
+      dailyUnits:
+          json['daily_units'] == null
+              ? null
+              : MarineDailyUnits.fromJson(
+                json['daily_units'] as Map<String, dynamic>,
+              ),
     );
 
-Map<String, dynamic> _$MarineResponseToJson(MarineResponse instance) =>
-    <String, dynamic>{
-      'latitude': instance.latitude,
-      'longitude': instance.longitude,
-      'generationtime_ms': ?instance.generationTimeMs,
-      'utc_offset_seconds': ?instance.utcOffsetSeconds,
-      'timezone': ?instance.timezone,
-      'timezone_abbreviation': ?instance.timezoneAbbreviation,
-      'elevation': ?instance.elevation,
-      'current': ?instance.current?.toJson(),
-      'current_units': ?instance.currentUnits?.toJson(),
-      'hourly': ?instance.hourly?.toJson(),
-      'hourly_units': ?instance.hourlyUnits?.toJson(),
-      'daily': ?instance.daily?.toJson(),
-      'daily_units': ?instance.dailyUnits?.toJson(),
-    };
+Map<String, dynamic> _$MarineResponseToJson(
+  MarineResponse instance,
+) => <String, dynamic>{
+  'latitude': instance.latitude,
+  'longitude': instance.longitude,
+  if (instance.generationTimeMs case final value?) 'generationtime_ms': value,
+  if (instance.utcOffsetSeconds case final value?) 'utc_offset_seconds': value,
+  if (instance.timezone case final value?) 'timezone': value,
+  if (instance.timezoneAbbreviation case final value?)
+    'timezone_abbreviation': value,
+  if (instance.elevation case final value?) 'elevation': value,
+  if (instance.current?.toJson() case final value?) 'current': value,
+  if (instance.currentUnits?.toJson() case final value?) 'current_units': value,
+  if (instance.hourly?.toJson() case final value?) 'hourly': value,
+  if (instance.hourlyUnits?.toJson() case final value?) 'hourly_units': value,
+  if (instance.daily?.toJson() case final value?) 'daily': value,
+  if (instance.dailyUnits?.toJson() case final value?) 'daily_units': value,
+};

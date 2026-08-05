@@ -3,21 +3,24 @@ description: >-
   A Dart client for every free Open-Meteo API — forecast, historical, air
   quality, marine, flood, climate, ensemble, seasonal, satellite and
   geocoding. No API key required.
-version: 1.1.0
+version: 1.1.1
 homepage: https://github.com/petyaas/weather_open_meteo_client
 repository: https://github.com/petyaas/weather_open_meteo_client
 issue_tracker: https://github.com/petyaas/weather_open_meteo_client/issues
 
 environment:
-  sdk: ^3.8.0
+  sdk: ^3.7.0
 
 dependencies:
-  http: ^1.2.2
-  json_annotation: ^4.12.0
+  http: ^1.3.0
+  json_annotation: ^4.9.0
 
 dev_dependencies:
   build_runner: ^2.4.13
-  json_serializable: ^6.8.0
+  # Pinned below 6.10: newer versions emit null-aware elements (?instance.x)
+  # into the committed .g.dart, which needs Dart 3.9 and would raise the
+  # package's minimum SDK. Bump only together with environment.sdk.
+  json_serializable: ">=6.9.0 <6.10.0"
   lints: ^5.0.0
   mocktail: ^1.0.4
   test: ^1.25.8

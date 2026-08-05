@@ -12,23 +12,32 @@ SatelliteDaily _$SatelliteDailyFromJson(
   time: const TimeListConverter().fromJson(json['time'] as List),
   sunrise: const NullableTimeListConverter().fromJson(json['sunrise'] as List?),
   sunset: const NullableTimeListConverter().fromJson(json['sunset'] as List?),
-  daylightDuration: (json['daylight_duration'] as List<dynamic>?)
-      ?.map((e) => (e as num?)?.toDouble())
-      .toList(),
-  sunshineDuration: (json['sunshine_duration'] as List<dynamic>?)
-      ?.map((e) => (e as num?)?.toDouble())
-      .toList(),
-  shortwaveRadiationSum: (json['shortwave_radiation_sum'] as List<dynamic>?)
-      ?.map((e) => (e as num?)?.toDouble())
-      .toList(),
+  daylightDuration:
+      (json['daylight_duration'] as List<dynamic>?)
+          ?.map((e) => (e as num?)?.toDouble())
+          .toList(),
+  sunshineDuration:
+      (json['sunshine_duration'] as List<dynamic>?)
+          ?.map((e) => (e as num?)?.toDouble())
+          .toList(),
+  shortwaveRadiationSum:
+      (json['shortwave_radiation_sum'] as List<dynamic>?)
+          ?.map((e) => (e as num?)?.toDouble())
+          .toList(),
 );
 
-Map<String, dynamic> _$SatelliteDailyToJson(SatelliteDaily instance) =>
-    <String, dynamic>{
-      'time': const TimeListConverter().toJson(instance.time),
-      'sunrise': ?const NullableTimeListConverter().toJson(instance.sunrise),
-      'sunset': ?const NullableTimeListConverter().toJson(instance.sunset),
-      'daylight_duration': ?instance.daylightDuration,
-      'sunshine_duration': ?instance.sunshineDuration,
-      'shortwave_radiation_sum': ?instance.shortwaveRadiationSum,
-    };
+Map<String, dynamic> _$SatelliteDailyToJson(
+  SatelliteDaily instance,
+) => <String, dynamic>{
+  'time': const TimeListConverter().toJson(instance.time),
+  if (const NullableTimeListConverter().toJson(instance.sunrise)
+      case final value?)
+    'sunrise': value,
+  if (const NullableTimeListConverter().toJson(instance.sunset)
+      case final value?)
+    'sunset': value,
+  if (instance.daylightDuration case final value?) 'daylight_duration': value,
+  if (instance.sunshineDuration case final value?) 'sunshine_duration': value,
+  if (instance.shortwaveRadiationSum case final value?)
+    'shortwave_radiation_sum': value,
+};
