@@ -19,8 +19,9 @@ import 'open_meteo_client.dart';
 /// api.close();
 /// ```
 class AirQualityApi extends OpenMeteoClient {
-  /// Creates a client, optionally backed by a caller-owned http client.
-  AirQualityApi({super.httpClient});
+  /// Creates a client, optionally backed by a caller-owned http client and
+  /// pointed at another server with `baseUri` (see [OpenMeteoClient.new]).
+  AirQualityApi({super.httpClient, super.baseUri});
 
   /// Fetches air quality for a WGS84 coordinate.
   ///
@@ -63,7 +64,7 @@ class AirQualityApi extends OpenMeteoClient {
     /// How a coordinate is matched to a grid cell. Defaults to land.
     CellSelection? cellSelection,
   }) async {
-    final request = Uri.https(
+    final request = endpoint(
       Endpoints.airQualityHost,
       Endpoints.airQualityPath,
       {

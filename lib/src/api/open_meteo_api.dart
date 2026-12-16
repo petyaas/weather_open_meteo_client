@@ -19,7 +19,18 @@ import 'open_meteo_client.dart';
 /// ```
 class OpenMeteoApi extends OpenMeteoClient {
   /// Creates a client, optionally backed by a caller-owned [httpClient].
-  OpenMeteoApi({super.httpClient});
+  ///
+  /// [baseUri] sends forecast requests to another server, such as a
+  /// self-hosted instance (see [OpenMeteoClient.new]). Geocoding is a separate
+  /// service that a self-hosted forecast server does not include, so it keeps
+  /// using the public geocoding API unless [geocodingBaseUri] is given too.
+  OpenMeteoApi({super.httpClient, super.baseUri, this.geocodingBaseUri}) {
+    OpenMeteoClient.checkBaseUri(geocodingBaseUri, 'geocodingBaseUri');
+  }
+
+  /// Server used for geocoding instead of the public Open-Meteo one, or `null`
+  /// for the public one. Independent of [baseUri].
+  final Uri? geocodingBaseUri;
 
   /// Current conditions requested by [getWeatherByCityName].
   static const List<CurrentParam> _defaultCurrent = [
@@ -92,7 +103,7 @@ class OpenMeteoApi extends OpenMeteoClient {
     /// How a coordinate is matched to a grid cell. Defaults to land.
     CellSelection? cellSelection,
   }) async {
-    final request = Uri.https(Endpoints.forecastHost, Endpoints.forecastPath, {
+    final request = endpoint(Endpoints.forecastHost, Endpoints.forecastPath, {
       'latitude': latitude.toString(),
       'longitude': longitude.toString(),
       if (current.isNotEmpty) 'current': current.map((e) => e.value).join(','),
@@ -188,13 +199,17 @@ class OpenMeteoApi extends OpenMeteoClient {
     int count = 10,
     String? language,
   }) async {
-    final request =
-        Uri.https(Endpoints.geocodingHost, Endpoints.geocodingPath, {
-          'name': query,
-          'count': count.toString(),
-          if (language != null) 'language': language,
-          'format': 'json',
-        });
+    final request = OpenMeteoClient.resolve(
+      geocodingBaseUri,
+      Endpoints.geocodingHost,
+      Endpoints.geocodingPath,
+      {
+        'name': query,
+        'count': count.toString(),
+        if (language != null) 'language': language,
+        'format': 'json',
+      },
+    );
 
     final json = await getJson(
       request,

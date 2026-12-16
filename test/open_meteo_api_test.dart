@@ -328,6 +328,106 @@ void main() {
     });
   });
 
+  group('custom server', () {
+    test('defaults to the public hosts over https', () async {
+      stub(_forecastBody);
+      await api.getWeatherByCoordinate(latitude: 1, longitude: 2);
+
+      final uri = requestedUri();
+      expect(uri.scheme, 'https');
+      expect(uri.host, 'api.open-meteo.com');
+      expect(api.baseUri, isNull);
+      expect(api.geocodingBaseUri, isNull);
+    });
+
+    test('sends forecasts to baseUri with its scheme and port', () async {
+      stub(_forecastBody);
+      api = OpenMeteoApi(
+        httpClient: httpClient,
+        baseUri: Uri.parse('http://localhost:8080'),
+      );
+      await api.getWeatherByCoordinate(latitude: 1, longitude: 2);
+
+      final uri = requestedUri();
+      expect(uri.scheme, 'http');
+      expect(uri.host, 'localhost');
+      expect(uri.port, 8080);
+      expect(uri.path, '/v1/forecast');
+      expect(uri.queryParameters['latitude'], '1.0');
+    });
+
+    test('appends the endpoint path to a path prefix', () async {
+      stub(_forecastBody);
+      api = OpenMeteoApi(
+        httpClient: httpClient,
+        baseUri: Uri.parse('https://example.com/meteo/'),
+      );
+      await api.getWeatherByCoordinate(latitude: 1, longitude: 2);
+
+      expect(
+        requestedUri().toString(),
+        startsWith('https://example.com/meteo/v1/forecast?'),
+      );
+    });
+
+    test('keeps query parameters of baseUri, such as an apikey', () async {
+      stub(_forecastBody);
+      api = OpenMeteoApi(
+        httpClient: httpClient,
+        baseUri: Uri.parse('https://customer-api.open-meteo.com?apikey=k'),
+      );
+      await api.getWeatherByCoordinate(latitude: 1, longitude: 2);
+
+      final uri = requestedUri();
+      expect(uri.queryParameters['apikey'], 'k');
+      expect(uri.queryParameters['latitude'], '1.0');
+    });
+
+    test(
+      'keeps geocoding on the public host when only baseUri is set',
+      () async {
+        stub(_geocodingBody);
+        api = OpenMeteoApi(
+          httpClient: httpClient,
+          baseUri: Uri.parse('http://localhost:8080'),
+        );
+        await api.searchLocations('London');
+
+        final uri = requestedUri();
+        expect(uri.scheme, 'https');
+        expect(uri.host, 'geocoding-api.open-meteo.com');
+      },
+    );
+
+    test('sends geocoding to geocodingBaseUri', () async {
+      stub(_geocodingBody);
+      api = OpenMeteoApi(
+        httpClient: httpClient,
+        geocodingBaseUri: Uri.parse('http://geo.local:9000'),
+      );
+      await api.searchLocations('London');
+
+      final uri = requestedUri();
+      expect(uri.toString(), startsWith('http://geo.local:9000/v1/search?'));
+      expect(uri.queryParameters['name'], 'London');
+    });
+
+    test('rejects a base URI that is not absolute http or https', () {
+      expect(
+        () => OpenMeteoApi(baseUri: Uri.parse('localhost:8080')),
+        throwsArgumentError,
+      );
+      expect(
+        () => OpenMeteoApi(baseUri: Uri.parse('/v1')),
+        throwsArgumentError,
+      );
+      expect(
+        () => OpenMeteoApi(geocodingBaseUri: Uri.parse('ftp://example.com')),
+        throwsArgumentError,
+      );
+    });
+  });
+
   group('getWeatherByCityName', () {
     test('geocodes then forecasts for the resolved coordinate', () async {
       when(() => httpClient.get(any())).thenAnswer((invocation) async {

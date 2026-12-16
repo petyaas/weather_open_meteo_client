@@ -58,18 +58,30 @@ enum EnsembleModel implements ApiParam {
   iconEuEps('icon_eu_eps'),
   iconD2Eps('icon_d2_eps'),
   gfsSeamless('gfs_seamless'),
-  gfs025('gfs_025'),
-  gfs05('gfs_05'),
-  aigefs025('aigefs_025'),
-  ecmwfIfs025('ecmwf_ifs_025'),
-  ecmwfAifs025('ecmwf_aifs_025'),
+  gfs025('ncep_gefs025'),
+  gfs05('ncep_gefs05'),
+  aigefs025('ncep_aigefs025'),
+  ecmwfIfs025('ecmwf_ifs025_ensemble'),
+  ecmwfAifs025('ecmwf_aifs025_ensemble'),
   gemGlobal('gem_global'),
   bomAccessGlobal('bom_access_global'),
-  ukmoGlobal20km('ukmo_global_20km'),
-  ukmoUk2km('ukmo_uk_2km'),
+  ukmoGlobal20km('ukmo_global_ensemble_20km'),
+  ukmoUk2km('ukmo_uk_ensemble_2km'),
   meteoswissIconCh1('meteoswiss_icon_ch1'),
   meteoswissIconCh2('meteoswiss_icon_ch2'),
-  googleWeathernext2('google_weathernext_2');
+  googleWeathernext2('google_weathernext2_ensemble'),
+
+  /// ECMWF IFS at 0.1° (about 9 km), globally.
+  ecmwfIfs01('ecmwf_ifs01_ensemble'),
+
+  /// ECMWF IFS at 9 km (O1280), Europe only.
+  ecmwfIfsEurope('ecmwf_ifs_europe_ensemble'),
+
+  /// ECMWF AIFS at 31 km (N320), Europe only.
+  ecmwfAifsEurope('ecmwf_aifs_europe_ensemble'),
+
+  /// NOAA RRFS at 3 km, continental US only.
+  ncepRrfsConus('ncep_rrfs_conus_ensemble');
 
   const EnsembleModel(this.value);
 

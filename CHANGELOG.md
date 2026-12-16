@@ -1,3 +1,38 @@
+## 1.2.0
+
+Configurable server (#4), and the ensemble and satellite model identifiers
+brought in line with the live API.
+
+### Fixed
+
+- 14 `EnsembleModel` and `SatelliteModel` values were rejected by the API with
+  a 400 (`Cannot initialize MultiDomains from invalid String value`). Their
+  Dart names are unchanged; only the `value` sent to the API is:
+  - `EnsembleModel`: `gfs025` → `ncep_gefs025`, `gfs05` → `ncep_gefs05`,
+    `aigefs025` → `ncep_aigefs025`, `ecmwfIfs025` → `ecmwf_ifs025_ensemble`,
+    `ecmwfAifs025` → `ecmwf_aifs025_ensemble`, `ukmoGlobal20km` →
+    `ukmo_global_ensemble_20km`, `ukmoUk2km` → `ukmo_uk_ensemble_2km`,
+    `googleWeathernext2` → `google_weathernext2_ensemble`.
+  - `SatelliteModel`: `satelliteRadiationDwdMtg` → `dwd_sis_europe_africa_v4`,
+    `satelliteRadiationEumetsatMsg` → `eumetsat_lsa_saf_msg`,
+    `satelliteRadiationEumetsatIodc` → `eumetsat_lsa_saf_iodc`,
+    `satelliteRadiationEumetsatSarah3` → `eumetsat_sarah3`,
+    `satelliteRadiationJmaHimawari` → `jma_jaxa_himawari`,
+    `satelliteRadiationJmaMtg` → `jma_jaxa_mtg_fci`.
+- `homepage` in `pubspec.yaml`.
+
+### Added
+
+- `baseUri` on every client, to use a self-hosted instance or the commercial
+  servers instead of the public host (#4). Scheme, port, path prefix and query
+  parameters (e.g. `apikey`) are honoured. `OpenMeteoApi` also takes
+  `geocodingBaseUri`, since geocoding is a separate service.
+- `OpenMeteoClient.endpoint` and `OpenMeteoClient.resolve`, which build request
+  URIs against the configured server.
+- New ensemble models: `EnsembleModel.ecmwfIfs01` (ECMWF IFS 0.1°),
+  `ecmwfIfsEurope`, `ecmwfAifsEurope` and `ncepRrfsConus`.
+- New satellite source: `SatelliteModel.noaaGoes19`, covering the Americas.
+
 ## 1.1.1
 
 Widens the supported SDK range. No API changes.

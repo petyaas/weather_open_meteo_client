@@ -13,8 +13,9 @@ import 'open_meteo_client.dart';
 /// api.close();
 /// ```
 class ElevationApi extends OpenMeteoClient {
-  /// Creates a client, optionally backed by a caller-owned http client.
-  ElevationApi({super.httpClient});
+  /// Creates a client, optionally backed by a caller-owned http client and
+  /// pointed at another server with `baseUri` (see [OpenMeteoClient.new]).
+  ElevationApi({super.httpClient, super.baseUri});
 
   /// Returns the elevation of a single coordinate, in metres above sea level.
   ///
@@ -39,7 +40,7 @@ class ElevationApi extends OpenMeteoClient {
   }) async {
     if (coordinates.isEmpty) return const [];
 
-    final request = Uri.https(Endpoints.forecastHost, Endpoints.elevationPath, {
+    final request = endpoint(Endpoints.forecastHost, Endpoints.elevationPath, {
       'latitude': coordinates.map((e) => e.latitude).join(','),
       'longitude': coordinates.map((e) => e.longitude).join(','),
     });

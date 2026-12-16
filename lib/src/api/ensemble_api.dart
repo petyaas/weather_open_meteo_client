@@ -24,8 +24,9 @@ import 'open_meteo_client.dart';
 /// api.close();
 /// ```
 class EnsembleApi extends OpenMeteoClient {
-  /// Creates a client, optionally backed by a caller-owned http client.
-  EnsembleApi({super.httpClient});
+  /// Creates a client, optionally backed by a caller-owned http client and
+  /// pointed at another server with `baseUri` (see [OpenMeteoClient.new]).
+  EnsembleApi({super.httpClient, super.baseUri});
 
   /// Fetches ensemble forecasts for a WGS84 coordinate.
   ///
@@ -77,7 +78,7 @@ class EnsembleApi extends OpenMeteoClient {
     /// How a coordinate is matched to a grid cell. Defaults to land.
     CellSelection? cellSelection,
   }) async {
-    final request = Uri.https(Endpoints.ensembleHost, Endpoints.ensemblePath, {
+    final request = endpoint(Endpoints.ensembleHost, Endpoints.ensemblePath, {
       'latitude': latitude.toString(),
       'longitude': longitude.toString(),
       'models': OpenMeteoClient.joinValues(models),
