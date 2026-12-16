@@ -26,7 +26,7 @@ read them back as typed fields of the same name.
 
 ```yaml
 dependencies:
-  weather_open_meteo_client: ^1.2.0
+  weather_open_meteo_client: ^1.3.0
 ```
 
 ## Usage
@@ -72,6 +72,27 @@ for (var i = 0; i < hourly.time.length; i++) {
   print('${hourly.time[i]}: ${hourly.temperature2m?[i]}');
 }
 ```
+
+### 15-minute data
+
+`minutely15:` returns series at 15-minute steps — nowcasting rain, solar output
+and the like. `forecastMinutely15` and `pastMinutely15` count steps, so `4` is
+one hour:
+
+```dart
+final weather = await api.getWeatherByCoordinate(
+  latitude: 52.52,
+  longitude: 13.41,
+  minutely15: [Minutely15Param.precipitation, Minutely15Param.weatherCode],
+  forecastMinutely15: 8,  // the next two hours
+);
+
+final m15 = weather.minutely15!;
+print('${m15.time.first}: ${m15.precipitation?.first} mm');
+```
+
+Models in central Europe and North America compute these natively; elsewhere
+the API interpolates hourly data.
 
 ### Units and options
 
@@ -135,6 +156,17 @@ close.
 
 ```dart
 final api = OpenMeteoApi(httpClient: myClient);  // shared, not closed by close()
+```
+
+### User agent
+
+Name your app with `userAgent`, which every client sends as the `User-Agent`
+header. Open-Meteo uses it to tell apps apart, so your usage is not counted
+together with every other app on this package. Browsers do not let a page set
+this header, so it has no effect on the web.
+
+```dart
+final api = OpenMeteoApi(userAgent: 'my_weather_app/2.1');
 ```
 
 ### Self-hosted or commercial server

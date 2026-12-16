@@ -20,8 +20,9 @@ import 'open_meteo_client.dart';
 /// ```
 class HistoricalApi extends OpenMeteoClient {
   /// Creates a client, optionally backed by a caller-owned http client and
-  /// pointed at another server with `baseUri` (see [OpenMeteoClient.new]).
-  HistoricalApi({super.httpClient, super.baseUri});
+  /// pointed at another server with `baseUri`. Pass `userAgent` to name your
+  /// app (see [OpenMeteoClient.new]).
+  HistoricalApi({super.httpClient, super.baseUri, super.userAgent});
 
   /// Fetches eRA5 and friends: reanalysis data back to 1940.
   ///

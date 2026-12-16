@@ -20,8 +20,9 @@ import 'open_meteo_client.dart';
 /// ```
 class AirQualityApi extends OpenMeteoClient {
   /// Creates a client, optionally backed by a caller-owned http client and
-  /// pointed at another server with `baseUri` (see [OpenMeteoClient.new]).
-  AirQualityApi({super.httpClient, super.baseUri});
+  /// pointed at another server with `baseUri`. Pass `userAgent` to name your
+  /// app (see [OpenMeteoClient.new]).
+  AirQualityApi({super.httpClient, super.baseUri, super.userAgent});
 
   /// Fetches air quality for a WGS84 coordinate.
   ///

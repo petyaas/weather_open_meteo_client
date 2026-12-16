@@ -6,14 +6,16 @@ import 'daily_units.dart';
 import 'daily_weather.dart';
 import 'hourly_units.dart';
 import 'hourly_weather.dart';
+import 'minutely15_units.dart';
+import 'minutely15_weather.dart';
 
 part 'weather.g.dart';
 
 /// A forecast response for a single location.
 ///
-/// [current], [hourly] and [daily] are non-null only when the matching
-/// parameter was requested, and each carries a companion `*Units` object
-/// describing the unit of every value it holds.
+/// [current], [minutely15], [hourly] and [daily] are non-null only when the
+/// matching parameter was requested, and each carries a companion `*Units`
+/// object describing the unit of every value it holds.
 @JsonSerializable()
 class Weather {
   const Weather({
@@ -26,6 +28,8 @@ class Weather {
     this.elevation,
     this.current,
     this.currentUnits,
+    this.minutely15,
+    this.minutely15Units,
     this.hourly,
     this.hourlyUnits,
     this.daily,
@@ -68,6 +72,14 @@ class Weather {
   /// Units of the values in [current].
   @JsonKey(name: 'current_units')
   final CurrentUnits? currentUnits;
+
+  /// 15-minutely series, when `minutely15:` was requested.
+  @JsonKey(name: 'minutely_15')
+  final Minutely15Weather? minutely15;
+
+  /// Units of the series in [minutely15].
+  @JsonKey(name: 'minutely_15_units')
+  final Minutely15Units? minutely15Units;
 
   /// Hourly series, when `hourly:` was requested.
   final HourlyWeather? hourly;
