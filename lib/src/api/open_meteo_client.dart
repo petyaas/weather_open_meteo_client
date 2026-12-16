@@ -11,12 +11,74 @@ import '../consts/api_param.dart';
 /// only build the query and parse the decoded JSON.
 abstract class OpenMeteoClient {
   /// Creates a client, optionally backed by a caller-owned [httpClient].
-  OpenMeteoClient({http.Client? httpClient})
+  ///
+  /// [baseUri] points the client at another server than the public
+  /// Open-Meteo one, such as a self-hosted instance:
+  ///
+  /// ```dart
+  /// final api = OpenMeteoApi(baseUri: Uri.parse('http://localhost:8080'));
+  /// ```
+  ///
+  /// Its scheme, host, port and path prefix replace the public host; the
+  /// endpoint path (`/v1/forecast`, ...) is appended to the prefix. Query
+  /// parameters on [baseUri] are sent with every request, which suits an
+  /// `apikey` for the commercial servers. Throws [ArgumentError] unless
+  /// [baseUri] is an absolute `http` or `https` URI.
+  OpenMeteoClient({http.Client? httpClient, this.baseUri})
     : _httpClient = httpClient ?? http.Client(),
-      _ownsClient = httpClient == null;
+      _ownsClient = httpClient == null {
+    checkBaseUri(baseUri, 'baseUri');
+  }
 
   final http.Client _httpClient;
   final bool _ownsClient;
+
+  /// Server used instead of the public Open-Meteo host, or `null` for the
+  /// public one.
+  final Uri? baseUri;
+
+  /// Throws [ArgumentError] unless [uri] is `null` or an absolute `http` or
+  /// `https` URI with a host.
+  static void checkBaseUri(Uri? uri, String name) {
+    if (uri == null) return;
+    if ((uri.scheme != 'http' && uri.scheme != 'https') || uri.host.isEmpty) {
+      throw ArgumentError.value(
+        uri,
+        name,
+        'Must be an absolute http or https URI, e.g. http://localhost:8080',
+      );
+    }
+  }
+
+  /// Builds the request URI for an endpoint on [baseUri], or on the public
+  /// [host] when [baseUri] is `null`. See [resolve].
+  Uri endpoint(String host, String path, Map<String, String> query) =>
+      resolve(baseUri, host, path, query);
+
+  /// Builds the request URI for an endpoint.
+  ///
+  /// With no [server], requests the public [host] over https. Otherwise
+  /// appends [path] to the server's path and merges [query] over its query
+  /// parameters.
+  static Uri resolve(
+    Uri? server,
+    String host,
+    String path,
+    Map<String, String> query,
+  ) {
+    if (server == null) return Uri.https(host, path, query);
+
+    final prefix =
+        server.path.endsWith('/')
+            ? server.path.substring(0, server.path.length - 1)
+            : server.path;
+    return server
+        .replace(
+          path: '$prefix$path',
+          queryParameters: {...server.queryParameters, ...query},
+        )
+        .removeFragment();
+  }
 
   /// Closes the underlying [http.Client].
   ///

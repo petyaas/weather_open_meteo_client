@@ -17,8 +17,9 @@ import 'open_meteo_client.dart';
 /// api.close();
 /// ```
 class SatelliteRadiationApi extends OpenMeteoClient {
-  /// Creates a client, optionally backed by a caller-owned http client.
-  SatelliteRadiationApi({super.httpClient});
+  /// Creates a client, optionally backed by a caller-owned http client and
+  /// pointed at another server with `baseUri` (see [OpenMeteoClient.new]).
+  SatelliteRadiationApi({super.httpClient, super.baseUri});
 
   /// Fetches solar irradiance derived from geostationary satellites.
   ///
@@ -65,24 +66,23 @@ class SatelliteRadiationApi extends OpenMeteoClient {
     /// How a coordinate is matched to a grid cell. Defaults to land.
     CellSelection? cellSelection,
   }) async {
-    final request =
-        Uri.https(Endpoints.satelliteHost, Endpoints.satellitePath, {
-          'latitude': latitude.toString(),
-          'longitude': longitude.toString(),
-          if (hourly.isNotEmpty) 'hourly': OpenMeteoClient.joinValues(hourly),
-          if (daily.isNotEmpty) 'daily': OpenMeteoClient.joinValues(daily),
-          if (models.isNotEmpty) 'models': OpenMeteoClient.joinValues(models),
-          if (tilt != null) 'tilt': tilt.toString(),
-          if (azimuth != null) 'azimuth': azimuth.toString(),
-          if (timeFormat != null) 'timeformat': timeFormat.value,
-          'timezone': timezone,
-          if (pastDays != null) 'past_days': pastDays.toString(),
-          if (forecastDays != null) 'forecast_days': forecastDays.toString(),
-          if (startDate != null)
-            'start_date': OpenMeteoClient.formatDate(startDate),
-          if (endDate != null) 'end_date': OpenMeteoClient.formatDate(endDate),
-          if (cellSelection != null) 'cell_selection': cellSelection.value,
-        });
+    final request = endpoint(Endpoints.satelliteHost, Endpoints.satellitePath, {
+      'latitude': latitude.toString(),
+      'longitude': longitude.toString(),
+      if (hourly.isNotEmpty) 'hourly': OpenMeteoClient.joinValues(hourly),
+      if (daily.isNotEmpty) 'daily': OpenMeteoClient.joinValues(daily),
+      if (models.isNotEmpty) 'models': OpenMeteoClient.joinValues(models),
+      if (tilt != null) 'tilt': tilt.toString(),
+      if (azimuth != null) 'azimuth': azimuth.toString(),
+      if (timeFormat != null) 'timeformat': timeFormat.value,
+      'timezone': timezone,
+      if (pastDays != null) 'past_days': pastDays.toString(),
+      if (forecastDays != null) 'forecast_days': forecastDays.toString(),
+      if (startDate != null)
+        'start_date': OpenMeteoClient.formatDate(startDate),
+      if (endDate != null) 'end_date': OpenMeteoClient.formatDate(endDate),
+      if (cellSelection != null) 'cell_selection': cellSelection.value,
+    });
 
     final json = await getJson(
       request,

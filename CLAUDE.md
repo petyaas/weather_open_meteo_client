@@ -36,7 +36,16 @@ private by pub convention.
 `OpenMeteoApi` (`lib/src/api/open_meteo_api.dart`) holds all HTTP logic and is
 the only entry point. Its optional `http.Client` constructor argument is the
 seam the tests mock through (mocktail); `close()` deliberately only closes a
-client the class created itself. Both hosts live in `src/consts/endpoints.dart`.
+client the class created itself. All public hosts live in
+`src/consts/endpoints.dart`; build request URIs with `endpoint(...)` (or
+`OpenMeteoClient.resolve` for a second server), never `Uri.https` directly, or
+the `baseUri` override for self-hosted servers is silently bypassed. Geocoding
+has its own `geocodingBaseUri` and does not fall back to `baseUri`.
+
+Model identifiers (`EnsembleModel`, `SatelliteModel`, ...) must be the raw
+values of `MultiDomains` in the server's `ForecastapiController.swift` — the
+docs site shows only display names. 1.1 shipped guessed names that the API
+rejected with a 400; verify new ones with a live request.
 
 - `getWeatherByCoordinate(...)` → `api.open-meteo.com/v1/forecast` → `Weather`
 - `searchLocations` / `findLocation` → `geocoding-api.open-meteo.com/v1/search`

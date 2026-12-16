@@ -42,12 +42,15 @@ enum SatelliteDailyParam implements ApiParam {
 /// Satellite products that can be requested.
 enum SatelliteModel implements ApiParam {
   satelliteRadiationSeamless('satellite_radiation_seamless'),
-  satelliteRadiationDwdMtg('satellite_radiation_dwd_mtg'),
-  satelliteRadiationEumetsatMsg('satellite_radiation_eumetsat_msg'),
-  satelliteRadiationEumetsatIodc('satellite_radiation_eumetsat_iodc'),
-  satelliteRadiationEumetsatSarah3('satellite_radiation_eumetsat_sarah3'),
-  satelliteRadiationJmaHimawari('satellite_radiation_jma_himawari'),
-  satelliteRadiationJmaMtg('satellite_radiation_jma_mtg');
+  satelliteRadiationDwdMtg('dwd_sis_europe_africa_v4'),
+  satelliteRadiationEumetsatMsg('eumetsat_lsa_saf_msg'),
+  satelliteRadiationEumetsatIodc('eumetsat_lsa_saf_iodc'),
+  satelliteRadiationEumetsatSarah3('eumetsat_sarah3'),
+  satelliteRadiationJmaHimawari('jma_jaxa_himawari'),
+  satelliteRadiationJmaMtg('jma_jaxa_mtg_fci'),
+
+  /// NOAA GOES-19, covering North and South America.
+  noaaGoes19('noaa_goes19');
 
   const SatelliteModel(this.value);
 

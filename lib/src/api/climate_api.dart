@@ -20,8 +20,9 @@ import 'open_meteo_client.dart';
 /// api.close();
 /// ```
 class ClimateApi extends OpenMeteoClient {
-  /// Creates a client, optionally backed by a caller-owned http client.
-  ClimateApi({super.httpClient});
+  /// Creates a client, optionally backed by a caller-owned http client and
+  /// pointed at another server with `baseUri` (see [OpenMeteoClient.new]).
+  ClimateApi({super.httpClient, super.baseUri});
 
   /// Fetches downscaled CMIP6 climate projections through to 2050 and beyond.
   ///
@@ -62,7 +63,7 @@ class ClimateApi extends OpenMeteoClient {
     /// How a coordinate is matched to a grid cell. Defaults to land.
     CellSelection? cellSelection,
   }) async {
-    final request = Uri.https(Endpoints.climateHost, Endpoints.climatePath, {
+    final request = endpoint(Endpoints.climateHost, Endpoints.climatePath, {
       'latitude': latitude.toString(),
       'longitude': longitude.toString(),
       'start_date': OpenMeteoClient.formatDate(startDate),

@@ -18,8 +18,9 @@ import 'open_meteo_client.dart';
 /// api.close();
 /// ```
 class FloodApi extends OpenMeteoClient {
-  /// Creates a client, optionally backed by a caller-owned http client.
-  FloodApi({super.httpClient});
+  /// Creates a client, optionally backed by a caller-owned http client and
+  /// pointed at another server with `baseUri` (see [OpenMeteoClient.new]).
+  FloodApi({super.httpClient, super.baseUri});
 
   /// Fetches daily river discharge from the GloFAS model, at 5 km resolution.
   ///
@@ -54,7 +55,7 @@ class FloodApi extends OpenMeteoClient {
     /// How a coordinate is matched to a grid cell. Defaults to land.
     CellSelection? cellSelection,
   }) async {
-    final request = Uri.https(Endpoints.floodHost, Endpoints.floodPath, {
+    final request = endpoint(Endpoints.floodHost, Endpoints.floodPath, {
       'latitude': latitude.toString(),
       'longitude': longitude.toString(),
       if (daily.isNotEmpty) 'daily': OpenMeteoClient.joinValues(daily),

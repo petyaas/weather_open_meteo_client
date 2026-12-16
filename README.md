@@ -26,7 +26,7 @@ read them back as typed fields of the same name.
 
 ```yaml
 dependencies:
-  weather_open_meteo_client: ^1.1.0
+  weather_open_meteo_client: ^1.2.0
 ```
 
 ## Usage
@@ -136,6 +136,30 @@ close.
 ```dart
 final api = OpenMeteoApi(httpClient: myClient);  // shared, not closed by close()
 ```
+
+### Self-hosted or commercial server
+
+Every client takes a `baseUri` that replaces the public host — useful for a
+[self-hosted](https://github.com/open-meteo/open-meteo) instance. Scheme, port
+and a path prefix are honoured; the endpoint path is appended.
+
+```dart
+final api = OpenMeteoApi(baseUri: Uri.parse('http://localhost:8080'));
+final marine = MarineApi(baseUri: Uri.parse('https://meteo.example.com/om'));
+```
+
+Query parameters on `baseUri` are sent with every request, so the commercial
+API works by putting the key there:
+
+```dart
+final api = OpenMeteoApi(
+  baseUri: Uri.parse('https://customer-api.open-meteo.com?apikey=YOUR_KEY'),
+);
+```
+
+Geocoding is a separate service that a self-hosted server does not include, so
+`OpenMeteoApi` keeps using the public geocoding API unless you also pass
+`geocodingBaseUri`.
 
 ## The other APIs
 

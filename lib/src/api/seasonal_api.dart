@@ -22,8 +22,9 @@ import 'open_meteo_client.dart';
 /// api.close();
 /// ```
 class SeasonalApi extends OpenMeteoClient {
-  /// Creates a client, optionally backed by a caller-owned http client.
-  SeasonalApi({super.httpClient});
+  /// Creates a client, optionally backed by a caller-owned http client and
+  /// pointed at another server with `baseUri` (see [OpenMeteoClient.new]).
+  SeasonalApi({super.httpClient, super.baseUri});
 
   /// Fetches a seasonal forecast for a WGS84 coordinate.
   ///
@@ -60,7 +61,7 @@ class SeasonalApi extends OpenMeteoClient {
     /// Number of forecast days to return.
     int? forecastDays,
   }) async {
-    final request = Uri.https(Endpoints.seasonalHost, Endpoints.seasonalPath, {
+    final request = endpoint(Endpoints.seasonalHost, Endpoints.seasonalPath, {
       'latitude': latitude.toString(),
       'longitude': longitude.toString(),
       if (daily.isNotEmpty) 'daily': OpenMeteoClient.joinValues(daily),

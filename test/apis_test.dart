@@ -374,4 +374,120 @@ void main() {
       }
     });
   });
+
+  group('baseUri', () {
+    test('every API sends its endpoint path to the custom server', () async {
+      final base = Uri.parse('http://localhost:8080/om');
+      final calls = <String, Future<Object?> Function()>{
+        '/om/v1/archive (historical)':
+            () => HistoricalApi(
+              httpClient: httpClient,
+              baseUri: base,
+            ).getHistorical(
+              latitude: 1,
+              longitude: 2,
+              startDate: DateTime(2020),
+              endDate: DateTime(2020),
+            ),
+        '/om/v1/air-quality':
+            () => AirQualityApi(
+              httpClient: httpClient,
+              baseUri: base,
+            ).getAirQuality(latitude: 1, longitude: 2),
+        '/om/v1/marine':
+            () => MarineApi(
+              httpClient: httpClient,
+              baseUri: base,
+            ).getMarine(latitude: 1, longitude: 2),
+        '/om/v1/flood':
+            () => FloodApi(
+              httpClient: httpClient,
+              baseUri: base,
+            ).getRiverDischarge(latitude: 1, longitude: 2),
+        '/om/v1/archive (satellite)':
+            () => SatelliteRadiationApi(
+              httpClient: httpClient,
+              baseUri: base,
+            ).getSatelliteRadiation(latitude: 1, longitude: 2),
+        '/om/v1/ensemble':
+            () =>
+                EnsembleApi(httpClient: httpClient, baseUri: base).getEnsemble(
+                  latitude: 1,
+                  longitude: 2,
+                  models: [EnsembleModel.iconSeamlessEps],
+                ),
+        '/om/v1/climate':
+            () => ClimateApi(httpClient: httpClient, baseUri: base).getClimate(
+              latitude: 1,
+              longitude: 2,
+              startDate: DateTime(2030),
+              endDate: DateTime(2030),
+              models: [ClimateModel.mriAgcm32S],
+            ),
+        '/om/v1/seasonal':
+            () => SeasonalApi(
+              httpClient: httpClient,
+              baseUri: base,
+            ).getSeasonal(latitude: 1, longitude: 2),
+      };
+
+      for (final MapEntry(key: label, value: call) in calls.entries) {
+        httpClient = MockHttpClient();
+        stub(envelope('"hourly_units": {}'));
+        await call();
+
+        final uri = requestedUri();
+        expect(uri.scheme, 'http', reason: label);
+        expect(uri.host, 'localhost', reason: label);
+        expect(uri.port, 8080, reason: label);
+        expect(uri.path, label.split(' ').first, reason: label);
+      }
+    });
+
+    test('ElevationApi uses the custom server too', () async {
+      stub('{"elevation": [38.0]}');
+      await ElevationApi(
+        httpClient: httpClient,
+        baseUri: Uri.parse('http://localhost:8080'),
+      ).getElevation(latitude: 1, longitude: 2);
+
+      expect(
+        requestedUri().toString(),
+        startsWith('http://localhost:8080/v1/elevation?'),
+      );
+    });
+  });
+
+  group('model identifiers', () {
+    // Verified against the live API on 2026-12-16; the 1.1 values of the
+    // non-seamless ensemble and satellite models were rejected with a 400.
+    test('ensemble models use the current API names', () {
+      expect(EnsembleModel.gfs025.value, 'ncep_gefs025');
+      expect(EnsembleModel.ecmwfIfs025.value, 'ecmwf_ifs025_ensemble');
+      expect(
+        EnsembleModel.googleWeathernext2.value,
+        'google_weathernext2_ensemble',
+      );
+      expect(EnsembleModel.ecmwfIfs01.value, 'ecmwf_ifs01_ensemble');
+    });
+
+    test('satellite models use the current API names', () {
+      expect(
+        SatelliteModel.satelliteRadiationEumetsatSarah3.value,
+        'eumetsat_sarah3',
+      );
+      expect(SatelliteModel.satelliteRadiationJmaMtg.value, 'jma_jaxa_mtg_fci');
+      expect(SatelliteModel.noaaGoes19.value, 'noaa_goes19');
+    });
+
+    test('model identifiers are unique', () {
+      for (final List<ApiParam> values in [
+        EnsembleModel.values,
+        SatelliteModel.values,
+      ]) {
+        final names = values.map((e) => e.value).toList();
+        expect(names.toSet(), hasLength(names.length));
+      }
+    });
+  });
 }

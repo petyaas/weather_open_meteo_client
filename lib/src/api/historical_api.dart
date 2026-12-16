@@ -19,8 +19,9 @@ import 'open_meteo_client.dart';
 /// api.close();
 /// ```
 class HistoricalApi extends OpenMeteoClient {
-  /// Creates a client, optionally backed by a caller-owned http client.
-  HistoricalApi({super.httpClient});
+  /// Creates a client, optionally backed by a caller-owned http client and
+  /// pointed at another server with `baseUri` (see [OpenMeteoClient.new]).
+  HistoricalApi({super.httpClient, super.baseUri});
 
   /// Fetches eRA5 and friends: reanalysis data back to 1940.
   ///
@@ -64,7 +65,7 @@ class HistoricalApi extends OpenMeteoClient {
     /// How a coordinate is matched to a grid cell. Defaults to land.
     CellSelection? cellSelection,
   }) async {
-    final request = Uri.https(Endpoints.archiveHost, Endpoints.archivePath, {
+    final request = endpoint(Endpoints.archiveHost, Endpoints.archivePath, {
       'latitude': latitude.toString(),
       'longitude': longitude.toString(),
       'start_date': OpenMeteoClient.formatDate(startDate),

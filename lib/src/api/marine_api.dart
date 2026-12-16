@@ -18,8 +18,9 @@ import 'open_meteo_client.dart';
 /// api.close();
 /// ```
 class MarineApi extends OpenMeteoClient {
-  /// Creates a client, optionally backed by a caller-owned http client.
-  MarineApi({super.httpClient});
+  /// Creates a client, optionally backed by a caller-owned http client and
+  /// pointed at another server with `baseUri` (see [OpenMeteoClient.new]).
+  MarineApi({super.httpClient, super.baseUri});
 
   /// Fetches wave height, swell, sea surface temperature and ocean currents.
   ///
@@ -63,7 +64,7 @@ class MarineApi extends OpenMeteoClient {
     /// How a coordinate is matched to a grid cell. Defaults to land.
     CellSelection? cellSelection,
   }) async {
-    final request = Uri.https(Endpoints.marineHost, Endpoints.marinePath, {
+    final request = endpoint(Endpoints.marineHost, Endpoints.marinePath, {
       'latitude': latitude.toString(),
       'longitude': longitude.toString(),
       if (current.isNotEmpty) 'current': OpenMeteoClient.joinValues(current),
