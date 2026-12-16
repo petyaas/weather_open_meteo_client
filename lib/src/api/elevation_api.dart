@@ -14,8 +14,9 @@ import 'open_meteo_client.dart';
 /// ```
 class ElevationApi extends OpenMeteoClient {
   /// Creates a client, optionally backed by a caller-owned http client and
-  /// pointed at another server with `baseUri` (see [OpenMeteoClient.new]).
-  ElevationApi({super.httpClient, super.baseUri});
+  /// pointed at another server with `baseUri`. Pass `userAgent` to name your
+  /// app (see [OpenMeteoClient.new]).
+  ElevationApi({super.httpClient, super.baseUri, super.userAgent});
 
   /// Returns the elevation of a single coordinate, in metres above sea level.
   ///

@@ -23,6 +23,8 @@ export 'historical_response.dart';
 export 'hourly_units.dart';
 export 'hourly_weather.dart';
 export 'location.dart';
+export 'minutely15_units.dart';
+export 'minutely15_weather.dart';
 export 'marine_current.dart';
 export 'marine_current_units.dart';
 export 'marine_daily.dart';

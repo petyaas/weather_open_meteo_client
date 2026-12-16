@@ -1,3 +1,24 @@
+## 1.3.0
+
+15-minute forecasts and a configurable `User-Agent`. Purely additive.
+
+### Added
+
+- `minutely15:` on `getWeatherByCoordinate` and `getWeatherByCityName`, with
+  `Minutely15Param` (31 variables, including `lightningPotential`, the solar
+  `*Instant` series and ICON-D2 RUC `hail`). The series come back on
+  `Weather.minutely15` and their units on `Weather.minutely15Units`.
+- `pastMinutely15` and `forecastMinutely15`, the number of 15-minute steps to
+  return.
+- `userAgent` on every client, sent as the `User-Agent` header so Open-Meteo
+  can tell your app apart from other users of this package.
+
+### Changed
+
+- Requests now pass a `headers` map to `http.Client.get`, empty unless
+  `userAgent` is set. Tests that stub `get(any())` with mocktail must also
+  match `headers: any(named: 'headers')`.
+
 ## 1.2.0
 
 Configurable server (#4), and the ensemble and satellite model identifiers

@@ -25,8 +25,9 @@ import 'open_meteo_client.dart';
 /// ```
 class EnsembleApi extends OpenMeteoClient {
   /// Creates a client, optionally backed by a caller-owned http client and
-  /// pointed at another server with `baseUri` (see [OpenMeteoClient.new]).
-  EnsembleApi({super.httpClient, super.baseUri});
+  /// pointed at another server with `baseUri`. Pass `userAgent` to name your
+  /// app (see [OpenMeteoClient.new]).
+  EnsembleApi({super.httpClient, super.baseUri, super.userAgent});
 
   /// Fetches ensemble forecasts for a WGS84 coordinate.
   ///

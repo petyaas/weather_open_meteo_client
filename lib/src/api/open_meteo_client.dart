@@ -24,7 +24,12 @@ abstract class OpenMeteoClient {
   /// parameters on [baseUri] are sent with every request, which suits an
   /// `apikey` for the commercial servers. Throws [ArgumentError] unless
   /// [baseUri] is an absolute `http` or `https` URI.
-  OpenMeteoClient({http.Client? httpClient, this.baseUri})
+  ///
+  /// [userAgent] is sent as the `User-Agent` header of every request. Name
+  /// your app here: Open-Meteo uses it to tell apps apart, so your traffic is
+  /// not lumped in with every other client of this package. Browsers do not
+  /// let a page set this header, so it has no effect on the web.
+  OpenMeteoClient({http.Client? httpClient, this.baseUri, this.userAgent})
     : _httpClient = httpClient ?? http.Client(),
       _ownsClient = httpClient == null {
     checkBaseUri(baseUri, 'baseUri');
@@ -36,6 +41,10 @@ abstract class OpenMeteoClient {
   /// Server used instead of the public Open-Meteo host, or `null` for the
   /// public one.
   final Uri? baseUri;
+
+  /// `User-Agent` header sent with every request, or `null` for the default
+  /// of the underlying [http.Client].
+  final String? userAgent;
 
   /// Throws [ArgumentError] unless [uri] is `null` or an absolute `http` or
   /// `https` URI with a host.
@@ -98,7 +107,10 @@ abstract class OpenMeteoClient {
   }) async {
     final http.Response response;
     try {
-      response = await _httpClient.get(uri);
+      response = await _httpClient.get(
+        uri,
+        headers: {if (userAgent case final agent?) 'User-Agent': agent},
+      );
     } on Object catch (error) {
       throw onError('$error');
     }

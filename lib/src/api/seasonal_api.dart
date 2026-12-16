@@ -23,8 +23,9 @@ import 'open_meteo_client.dart';
 /// ```
 class SeasonalApi extends OpenMeteoClient {
   /// Creates a client, optionally backed by a caller-owned http client and
-  /// pointed at another server with `baseUri` (see [OpenMeteoClient.new]).
-  SeasonalApi({super.httpClient, super.baseUri});
+  /// pointed at another server with `baseUri`. Pass `userAgent` to name your
+  /// app (see [OpenMeteoClient.new]).
+  SeasonalApi({super.httpClient, super.baseUri, super.userAgent});
 
   /// Fetches a seasonal forecast for a WGS84 coordinate.
   ///

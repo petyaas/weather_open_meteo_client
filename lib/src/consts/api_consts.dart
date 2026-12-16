@@ -9,6 +9,7 @@ export 'flood_param.dart';
 export 'historical_param.dart';
 export 'hourly_param.dart';
 export 'marine_param.dart';
+export 'minutely15_param.dart';
 export 'satellite_param.dart';
 export 'seasonal_param.dart';
 export 'timezone.dart';

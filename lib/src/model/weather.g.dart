@@ -24,6 +24,18 @@ Weather _$WeatherFromJson(Map<String, dynamic> json) => Weather(
           : CurrentUnits.fromJson(
             json['current_units'] as Map<String, dynamic>,
           ),
+  minutely15:
+      json['minutely_15'] == null
+          ? null
+          : Minutely15Weather.fromJson(
+            json['minutely_15'] as Map<String, dynamic>,
+          ),
+  minutely15Units:
+      json['minutely_15_units'] == null
+          ? null
+          : Minutely15Units.fromJson(
+            json['minutely_15_units'] as Map<String, dynamic>,
+          ),
   hourly:
       json['hourly'] == null
           ? null
@@ -53,6 +65,9 @@ Map<String, dynamic> _$WeatherToJson(Weather instance) => <String, dynamic>{
   if (instance.elevation case final value?) 'elevation': value,
   if (instance.current?.toJson() case final value?) 'current': value,
   if (instance.currentUnits?.toJson() case final value?) 'current_units': value,
+  if (instance.minutely15?.toJson() case final value?) 'minutely_15': value,
+  if (instance.minutely15Units?.toJson() case final value?)
+    'minutely_15_units': value,
   if (instance.hourly?.toJson() case final value?) 'hourly': value,
   if (instance.hourlyUnits?.toJson() case final value?) 'hourly_units': value,
   if (instance.daily?.toJson() case final value?) 'daily': value,

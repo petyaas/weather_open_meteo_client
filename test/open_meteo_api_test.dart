@@ -51,13 +51,16 @@ void main() {
   /// Makes every request return [body] with [statusCode].
   void stub(String body, {int statusCode = 200}) {
     when(
-      () => httpClient.get(any()),
+      () => httpClient.get(any(), headers: any(named: 'headers')),
     ).thenAnswer((_) async => http.Response(body, statusCode));
   }
 
   /// The URI of the [n]th request the client made.
   Uri requestedUri({int n = 0}) =>
-      verify(() => httpClient.get(captureAny())).captured[n] as Uri;
+      verify(
+            () => httpClient.get(captureAny(), headers: any(named: 'headers')),
+          ).captured[n]
+          as Uri;
 
   setUp(() {
     httpClient = MockHttpClient();
@@ -214,7 +217,7 @@ void main() {
 
     test('wraps transport failures', () async {
       when(
-        () => httpClient.get(any()),
+        () => httpClient.get(any(), headers: any(named: 'headers')),
       ).thenThrow(http.ClientException('no route to host'));
 
       await expectLater(
@@ -428,9 +431,182 @@ void main() {
     });
   });
 
+  group('minutely15', () {
+    const body = '''
+{
+  "latitude": 52.5,
+  "longitude": 13.4,
+  "minutely_15_units": {"time": "iso8601", "temperature_2m": "°C", "weather_code": "wmo code", "hail": "mm"},
+  "minutely_15": {
+    "time": ["2026-12-16T12:00", "2026-12-16T12:15"],
+    "temperature_2m": [9.6, null],
+    "weather_code": [3, 61],
+    "hail": [0, 0.2],
+    "lightning_potential": [0.0, 1.5]
+  }
+}
+''';
+
+    test('sends the variables and step counts', () async {
+      stub(body);
+      await api.getWeatherByCoordinate(
+        latitude: 52.5,
+        longitude: 13.4,
+        minutely15: [
+          Minutely15Param.temperature2m,
+          Minutely15Param.lightningPotential,
+          Minutely15Param.shortwaveRadiationInstant,
+        ],
+        pastMinutely15: 1,
+        forecastMinutely15: 8,
+      );
+
+      final params = requestedUri().queryParameters;
+      expect(
+        params['minutely_15'],
+        'temperature_2m,lightning_potential,shortwave_radiation_instant',
+      );
+      expect(params['past_minutely_15'], '1');
+      expect(params['forecast_minutely_15'], '8');
+    });
+
+    test('omits minutely_15 parameters that were not requested', () async {
+      stub(_forecastBody);
+      await api.getWeatherByCoordinate(latitude: 1, longitude: 2);
+
+      final params = requestedUri().queryParameters;
+      expect(params, isNot(contains('minutely_15')));
+      expect(params, isNot(contains('past_minutely_15')));
+      expect(params, isNot(contains('forecast_minutely_15')));
+    });
+
+    test('parses the series and units', () async {
+      stub(body);
+      final weather = await api.getWeatherByCoordinate(
+        latitude: 52.5,
+        longitude: 13.4,
+        minutely15: [Minutely15Param.temperature2m],
+      );
+
+      final m15 = weather.minutely15!;
+      expect(m15.time, [
+        DateTime(2026, 12, 16, 12),
+        DateTime(2026, 12, 16, 12, 15),
+      ]);
+      expect(m15.temperature2m, [9.6, null]);
+      expect(m15.weatherCode, [3, 61]);
+      expect(m15.hail, [0.0, 0.2]);
+      expect(m15.lightningPotential, [0.0, 1.5]);
+      expect(m15.windSpeed10m, isNull);
+      expect(weather.minutely15Units?.temperature2m, '°C');
+      expect(weather.minutely15Units?.hail, 'mm');
+      expect(weather.hourly, isNull);
+    });
+
+    test('decodes unix timestamps as UTC', () async {
+      stub('''
+{
+  "latitude": 52.5,
+  "longitude": 13.4,
+  "minutely_15": {"time": [1797442200], "temperature_2m": [8.7]}
+}
+''');
+      final weather = await api.getWeatherByCoordinate(
+        latitude: 52.5,
+        longitude: 13.4,
+        minutely15: [Minutely15Param.temperature2m],
+        timeFormat: TimeFormat.unixtime,
+      );
+
+      expect(
+        weather.minutely15!.time.single,
+        DateTime.fromMillisecondsSinceEpoch(1797442200 * 1000, isUtc: true),
+      );
+    });
+
+    test('survives a toJson/fromJson round trip', () async {
+      stub(body);
+      final weather = await api.getWeatherByCoordinate(
+        latitude: 52.5,
+        longitude: 13.4,
+        minutely15: [Minutely15Param.temperature2m],
+      );
+
+      final copy = Weather.fromJson(
+        jsonDecode(jsonEncode(weather.toJson())) as Map<String, dynamic>,
+      );
+      expect(copy.minutely15?.time, weather.minutely15?.time);
+      expect(copy.minutely15?.temperature2m, [9.6, null]);
+      expect(copy.minutely15Units?.hail, 'mm');
+    });
+
+    test(
+      'getWeatherByCityName forwards minutely15 instead of defaults',
+      () async {
+        when(
+          () => httpClient.get(any(), headers: any(named: 'headers')),
+        ).thenAnswer((invocation) async {
+          final uri = invocation.positionalArguments.first as Uri;
+          return uri.host == 'geocoding-api.open-meteo.com'
+              ? http.Response(_geocodingBody, 200)
+              : http.Response(body, 200);
+        });
+
+        await api.getWeatherByCityName(
+          'London',
+          minutely15: [Minutely15Param.precipitation],
+          forecastMinutely15: 4,
+        );
+
+        final params = requestedUri(n: 1).queryParameters;
+        expect(params['minutely_15'], 'precipitation');
+        expect(params['forecast_minutely_15'], '4');
+        expect(params, isNot(contains('current')));
+      },
+    );
+
+    test('every param has a unique snake_case API name', () {
+      final names = Minutely15Param.values.map((e) => e.value).toList();
+      expect(names.toSet(), hasLength(names.length));
+      for (final name in names) {
+        expect(name, matches(RegExp(r'^[a-z0-9_]+$')));
+      }
+    });
+  });
+
+  group('userAgent', () {
+    Map<String, String>? sentHeaders() =>
+        verify(
+              () =>
+                  httpClient.get(any(), headers: captureAny(named: 'headers')),
+            ).captured.single
+            as Map<String, String>?;
+
+    test('is not sent by default', () async {
+      stub(_forecastBody);
+      await api.getWeatherByCoordinate(latitude: 1, longitude: 2);
+
+      expect(sentHeaders(), isNot(contains('User-Agent')));
+    });
+
+    test('is sent with forecast and geocoding requests', () async {
+      api = OpenMeteoApi(httpClient: httpClient, userAgent: 'my-app/2.0');
+
+      stub(_forecastBody);
+      await api.getWeatherByCoordinate(latitude: 1, longitude: 2);
+      expect(sentHeaders(), {'User-Agent': 'my-app/2.0'});
+
+      stub(_geocodingBody);
+      await api.searchLocations('London');
+      expect(sentHeaders(), {'User-Agent': 'my-app/2.0'});
+    });
+  });
+
   group('getWeatherByCityName', () {
     test('geocodes then forecasts for the resolved coordinate', () async {
-      when(() => httpClient.get(any())).thenAnswer((invocation) async {
+      when(
+        () => httpClient.get(any(), headers: any(named: 'headers')),
+      ).thenAnswer((invocation) async {
         final uri = invocation.positionalArguments.first as Uri;
         return uri.host == 'geocoding-api.open-meteo.com'
             ? http.Response(_geocodingBody, 200)
@@ -447,7 +623,9 @@ void main() {
     });
 
     test('requests default current conditions when none are given', () async {
-      when(() => httpClient.get(any())).thenAnswer((invocation) async {
+      when(
+        () => httpClient.get(any(), headers: any(named: 'headers')),
+      ).thenAnswer((invocation) async {
         final uri = invocation.positionalArguments.first as Uri;
         return uri.host == 'geocoding-api.open-meteo.com'
             ? http.Response(_geocodingBody, 200)
@@ -462,7 +640,9 @@ void main() {
     });
 
     test('honours explicitly requested variables', () async {
-      when(() => httpClient.get(any())).thenAnswer((invocation) async {
+      when(
+        () => httpClient.get(any(), headers: any(named: 'headers')),
+      ).thenAnswer((invocation) async {
         final uri = invocation.positionalArguments.first as Uri;
         return uri.host == 'geocoding-api.open-meteo.com'
             ? http.Response(_geocodingBody, 200)
@@ -486,7 +666,9 @@ void main() {
         api.getWeatherByCityName('nowhere'),
         throwsA(isA<LocationNotFoundFailure>()),
       );
-      verify(() => httpClient.get(any())).called(1);
+      verify(
+        () => httpClient.get(any(), headers: any(named: 'headers')),
+      ).called(1);
     });
   });
 

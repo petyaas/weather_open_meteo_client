@@ -35,7 +35,8 @@ private by pub convention.
 
 `OpenMeteoApi` (`lib/src/api/open_meteo_api.dart`) holds all HTTP logic and is
 the only entry point. Its optional `http.Client` constructor argument is the
-seam the tests mock through (mocktail); `close()` deliberately only closes a
+seam the tests mock through (mocktail; `getJson` always passes `headers:`,
+so stubs must match `get(any(), headers: any(named: 'headers'))`); `close()` deliberately only closes a
 client the class created itself. All public hosts live in
 `src/consts/endpoints.dart`; build request URIs with `endpoint(...)` (or
 `OpenMeteoClient.resolve` for a second server), never `Uri.https` directly, or
@@ -59,7 +60,7 @@ parameter means touching both.
 ### Variable enums
 
 `src/consts/` defines the API's vocabularies as **enums with a `value`**
-(`HourlyParam`, `DailyParam`, `CurrentParam`, `TemperatureUnit`,
+(`HourlyParam`, `DailyParam`, `CurrentParam`, `Minutely15Param`, `TemperatureUnit`,
 `WindSpeedUnit`, `PrecipitationUnit`, `TimeFormat`, `CellSelection`).
 `Timezone` is deliberately *not* an enum — the API accepts any IANA name, so it
 is an `abstract final class` of `String` constants and the parameter takes a
@@ -97,7 +98,7 @@ entirely on what the request asked for.
 
 ### Regenerating models
 
-`lib/src/model/{hourly,daily,current}_{weather,units}.dart` were generated from
+`lib/src/model/{hourly,daily,current,minutely15}_{weather,units}.dart` were generated from
 the API's variable lists by a scratch script rather than typed by hand — the
 0.0.3 code had corrupted field names (`showsoil_moisture_1_3cmers`,
 `sunrwindspeed_10m_maxise`) from manual transcription. When Open-Meteo adds

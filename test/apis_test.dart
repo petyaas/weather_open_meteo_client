@@ -30,12 +30,15 @@ void main() {
 
   void stub(String body, {int statusCode = 200}) {
     when(
-      () => httpClient.get(any()),
+      () => httpClient.get(any(), headers: any(named: 'headers')),
     ).thenAnswer((_) async => http.Response(body, statusCode));
   }
 
   Uri requestedUri() =>
-      verify(() => httpClient.get(captureAny())).captured.single as Uri;
+      verify(
+            () => httpClient.get(captureAny(), headers: any(named: 'headers')),
+          ).captured.single
+          as Uri;
 
   group('AirQualityApi', () {
     test(
@@ -328,7 +331,7 @@ void main() {
       ).getElevations(coordinates: []);
 
       expect(elevations, isEmpty);
-      verifyNever(() => httpClient.get(any()));
+      verifyNever(() => httpClient.get(any(), headers: any(named: 'headers')));
     });
   });
 
@@ -441,6 +444,87 @@ void main() {
         expect(uri.host, 'localhost', reason: label);
         expect(uri.port, 8080, reason: label);
         expect(uri.path, label.split(' ').first, reason: label);
+      }
+    });
+
+    test('every API sends its userAgent', () async {
+      const agent = 'my-app/2.0';
+      final calls = <String, Future<Object?> Function()>{
+        'historical':
+            () => HistoricalApi(
+              httpClient: httpClient,
+              userAgent: agent,
+            ).getHistorical(
+              latitude: 1,
+              longitude: 2,
+              startDate: DateTime(2020),
+              endDate: DateTime(2020),
+            ),
+        'air quality':
+            () => AirQualityApi(
+              httpClient: httpClient,
+              userAgent: agent,
+            ).getAirQuality(latitude: 1, longitude: 2),
+        'marine':
+            () => MarineApi(
+              httpClient: httpClient,
+              userAgent: agent,
+            ).getMarine(latitude: 1, longitude: 2),
+        'flood':
+            () => FloodApi(
+              httpClient: httpClient,
+              userAgent: agent,
+            ).getRiverDischarge(latitude: 1, longitude: 2),
+        'satellite':
+            () => SatelliteRadiationApi(
+              httpClient: httpClient,
+              userAgent: agent,
+            ).getSatelliteRadiation(latitude: 1, longitude: 2),
+        'ensemble':
+            () => EnsembleApi(
+              httpClient: httpClient,
+              userAgent: agent,
+            ).getEnsemble(
+              latitude: 1,
+              longitude: 2,
+              models: [EnsembleModel.iconSeamlessEps],
+            ),
+        'climate':
+            () =>
+                ClimateApi(httpClient: httpClient, userAgent: agent).getClimate(
+                  latitude: 1,
+                  longitude: 2,
+                  startDate: DateTime(2030),
+                  endDate: DateTime(2030),
+                  models: [ClimateModel.mriAgcm32S],
+                ),
+        'seasonal':
+            () => SeasonalApi(
+              httpClient: httpClient,
+              userAgent: agent,
+            ).getSeasonal(latitude: 1, longitude: 2),
+        'elevation':
+            () => ElevationApi(
+              httpClient: httpClient,
+              userAgent: agent,
+            ).getElevation(latitude: 1, longitude: 2),
+      };
+
+      for (final MapEntry(key: label, value: call) in calls.entries) {
+        httpClient = MockHttpClient();
+        stub(
+          label == 'elevation'
+              ? '{"elevation": [38.0]}'
+              : envelope('"hourly_units": {}'),
+        );
+        await call();
+
+        final headers =
+            verify(
+              () =>
+                  httpClient.get(any(), headers: captureAny(named: 'headers')),
+            ).captured.single;
+        expect(headers, {'User-Agent': agent}, reason: label);
       }
     });
 

@@ -24,7 +24,12 @@ class OpenMeteoApi extends OpenMeteoClient {
   /// self-hosted instance (see [OpenMeteoClient.new]). Geocoding is a separate
   /// service that a self-hosted forecast server does not include, so it keeps
   /// using the public geocoding API unless [geocodingBaseUri] is given too.
-  OpenMeteoApi({super.httpClient, super.baseUri, this.geocodingBaseUri}) {
+  OpenMeteoApi({
+    super.httpClient,
+    super.baseUri,
+    super.userAgent,
+    this.geocodingBaseUri,
+  }) {
     OpenMeteoClient.checkBaseUri(geocodingBaseUri, 'geocodingBaseUri');
   }
 
@@ -47,7 +52,8 @@ class OpenMeteoApi extends OpenMeteoClient {
 
   /// Fetches the forecast for a WGS84 coordinate.
   ///
-  /// At least one of [current], [hourly] or [daily] should be given, otherwise
+  /// At least one of [current], [minutely15], [hourly] or [daily] should be
+  /// given, otherwise
   /// the response carries only metadata. [timezone] accepts any IANA name —
   /// see [Timezone] for common ones — and defaults to [Timezone.auto], which
   /// resolves the coordinate to its local zone.
@@ -63,6 +69,9 @@ class OpenMeteoApi extends OpenMeteoClient {
 
     /// Current conditions to return.
     List<CurrentParam> current = const [],
+
+    /// Weather variables to return at 15-minute resolution.
+    List<Minutely15Param> minutely15 = const [],
 
     /// Weather variables to return at hourly resolution.
     List<HourlyParam> hourly = const [],
@@ -91,6 +100,13 @@ class OpenMeteoApi extends OpenMeteoClient {
     /// Number of forecast days to return, 0 to 16. Defaults to 7.
     int? forecastDays,
 
+    /// Number of past 15-minute steps to include in [minutely15].
+    int? pastMinutely15,
+
+    /// Number of 15-minute steps to return in [minutely15], from now on.
+    /// Narrows [minutely15] independently of [forecastDays].
+    int? forecastMinutely15,
+
     /// First day of an explicit interval, as an ISO8601 date.
     DateTime? startDate,
 
@@ -107,6 +123,8 @@ class OpenMeteoApi extends OpenMeteoClient {
       'latitude': latitude.toString(),
       'longitude': longitude.toString(),
       if (current.isNotEmpty) 'current': current.map((e) => e.value).join(','),
+      if (minutely15.isNotEmpty)
+        'minutely_15': OpenMeteoClient.joinValues(minutely15),
       if (hourly.isNotEmpty) 'hourly': hourly.map((e) => e.value).join(','),
       if (daily.isNotEmpty) 'daily': daily.map((e) => e.value).join(','),
       if (temperatureUnit != null) 'temperature_unit': temperatureUnit.value,
@@ -117,6 +135,9 @@ class OpenMeteoApi extends OpenMeteoClient {
       'timezone': timezone,
       if (pastDays != null) 'past_days': pastDays.toString(),
       if (forecastDays != null) 'forecast_days': forecastDays.toString(),
+      if (pastMinutely15 != null) 'past_minutely_15': pastMinutely15.toString(),
+      if (forecastMinutely15 != null)
+        'forecast_minutely_15': forecastMinutely15.toString(),
       if (startDate != null)
         'start_date': OpenMeteoClient.formatDate(startDate),
       if (endDate != null) 'end_date': OpenMeteoClient.formatDate(endDate),
@@ -140,13 +161,14 @@ class OpenMeteoApi extends OpenMeteoClient {
   ///
   /// Geocodes [query] with [searchLocations] and forecasts for the first
   /// result. Any extra arguments are forwarded to [getWeatherByCoordinate];
-  /// when none of [current], [hourly] or [daily] is given, a useful set of
-  /// current conditions is requested.
+  /// when none of [current], [minutely15], [hourly] or [daily] is given, a
+  /// useful set of current conditions is requested.
   ///
   /// Throws [LocationNotFoundFailure] if the place is unknown.
   Future<Weather> getWeatherByCityName(
     String query, {
     List<CurrentParam> current = const [],
+    List<Minutely15Param> minutely15 = const [],
     List<HourlyParam> hourly = const [],
     List<DailyParam> daily = const [],
     TemperatureUnit? temperatureUnit,
@@ -156,15 +178,22 @@ class OpenMeteoApi extends OpenMeteoClient {
     String timezone = Timezone.auto,
     int? pastDays,
     int? forecastDays,
+    int? pastMinutely15,
+    int? forecastMinutely15,
     CellSelection? cellSelection,
   }) async {
     final location = await findLocation(query);
-    final nothingRequested = current.isEmpty && hourly.isEmpty && daily.isEmpty;
+    final nothingRequested =
+        current.isEmpty &&
+        minutely15.isEmpty &&
+        hourly.isEmpty &&
+        daily.isEmpty;
 
     return getWeatherByCoordinate(
       latitude: location.latitude,
       longitude: location.longitude,
       current: nothingRequested ? _defaultCurrent : current,
+      minutely15: minutely15,
       hourly: hourly,
       daily: daily,
       temperatureUnit: temperatureUnit,
@@ -174,6 +203,8 @@ class OpenMeteoApi extends OpenMeteoClient {
       timezone: timezone,
       pastDays: pastDays,
       forecastDays: forecastDays,
+      pastMinutely15: pastMinutely15,
+      forecastMinutely15: forecastMinutely15,
       cellSelection: cellSelection,
     );
   }

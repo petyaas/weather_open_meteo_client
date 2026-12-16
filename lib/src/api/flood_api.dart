@@ -19,8 +19,9 @@ import 'open_meteo_client.dart';
 /// ```
 class FloodApi extends OpenMeteoClient {
   /// Creates a client, optionally backed by a caller-owned http client and
-  /// pointed at another server with `baseUri` (see [OpenMeteoClient.new]).
-  FloodApi({super.httpClient, super.baseUri});
+  /// pointed at another server with `baseUri`. Pass `userAgent` to name your
+  /// app (see [OpenMeteoClient.new]).
+  FloodApi({super.httpClient, super.baseUri, super.userAgent});
 
   /// Fetches daily river discharge from the GloFAS model, at 5 km resolution.
   ///
